@@ -215,7 +215,6 @@ ns.translations.esES = {
     ["boss debuff"] = "debufo de jefe",
     ["icon by spell"] = "icono por hechizo",
     ["none"] = "ninguno",
-    ["%s shows %d icons"] = "%s muestra %d iconos",
     ["Debuffs on you now:"] = "Debufos sobre ti ahora:",
 
     -- General

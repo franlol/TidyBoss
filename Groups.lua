@@ -447,7 +447,8 @@ function ns.GroupReport()
 end
 
 -- The debuffs on you now and what the game says about each, for the
--- self-check: why a debuff shows in a display or not
+-- self-check: why a debuff shows in a display or not (how many icons a
+-- display shows cannot be read: the game keeps that secret)
 local function Readable(v)
     if v == nil or issecretvalue(v) then return nil end
     return v
@@ -469,15 +470,6 @@ function ns.DebuffReport()
             L["icon by spell"], level == Enum.SecrecyLevel.NeverSecret and L["yes"] or L["no"])
     end
     if #lines == 0 then lines[1] = L["none"] end
-    -- icons each display shows right now
-    for _, gr in ipairs(ns.P.groups) do
-        local c = containers[gr.id]
-        if c and gr.on then
-            local n = 0
-            for _, b in ipairs(c.buttons) do if b:IsShown() then n = n + 1 end end
-            lines[#lines + 1] = L["%s shows %d icons"]:format(gr.name, n)
-        end
-    end
     return lines
 end
 
