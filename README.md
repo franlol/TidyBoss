@@ -16,7 +16,9 @@ self-check.
   role, a sound when it appears, stacks up or ends (each its own sound),
   channel, repeat limit, and its icon.
 - Presets per boss (picked, all, none), search, raid-wide defaults.
-- Icon displays for boss buffs and your raid debuffs: size, layout, timer,
+- Icon displays for boss buffs and your raid debuffs, with a live preview while
+  the options are open. Every part can be styled: icon zoom and frame, timer,
+  stacks, clock sweep, time bar, spell name, caster, dispel border; size,
   stacks, tooltip; move them on screen.
 - Profiles per character, English and Spanish.
 

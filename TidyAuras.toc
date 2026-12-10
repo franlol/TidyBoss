@@ -19,6 +19,7 @@ Libs\LibFlatyUI-1.0\LibFlatyUI-1.0.lua
 Locales\Locale.lua
 Locales\esES.lua
 Core.lua
+Look.lua
 Groups.lua
 Alerts.lua
 RaidData.lua

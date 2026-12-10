@@ -55,13 +55,13 @@ local GROUP_DEFAULTS = {
     filters = {}, boss = "any", maxDuration = 0, raidOnly = true,
     size = 36, spacing = 4, perRow = 10, max = 20, grow = "LEFT", rows = "DOWN",
     sort = "Default", reverse = false,
-    timer = true, swipe = true, stacks = true, border = true,
     tooltip = "always", cancel = true, clickThrough = false,
     x = 0, y = 0,
 }
 for _, list in pairs(ns.FILTERS) do
     for _, f in ipairs(list) do GROUP_DEFAULTS.filters[f[1]] = "any" end
 end
+for k, v in pairs(ns.LOOK_DEFAULTS) do GROUP_DEFAULTS[k] = v end
 
 -------------------------------------------------------------------------------
 -- Box of a group: the room its icons can take
@@ -69,7 +69,8 @@ end
 function ns.BoxSize(g)
     local perRow = math.min(g.perRow, g.max)
     local rows = math.ceil(g.max / g.perRow)
-    return perRow * g.size + (perRow - 1) * g.spacing, rows * g.size + (rows - 1) * g.spacing
+    local w, h = ns.ElementSize(g)
+    return perRow * w + (perRow - 1) * g.spacing, rows * h + (rows - 1) * g.spacing
 end
 
 -- A box placed against a corner of the screen: its centre offset
@@ -186,22 +187,11 @@ local containers = {}   -- id -> { holder, container, g, buttons = {}, problem }
 local parts = {}        -- button -> our frames on it
 ns.problems = {}
 
-local function SetFont(fs, size)
-    UI.SetFontFile(fs, UI.ResolveMedia(ns.P.font) or STANDARD_TEXT_FONT, size, ns.P.outline)
-end
-
 -- Look of one icon. Out of combat only (the game locks icons in combat).
 local function StyleButton(c, button)
     local g, p = c.g, parts[button]
     if not (g and p) then return end
-    button:SetSize(g.size, g.size)
-    local textSize = math.max(8, math.floor(g.size * 0.32 + 0.5))
-    SetFont(p.time, textSize)
-    SetFont(p.count, textSize)
-    p.timeFrame:SetShown(g.timer)
-    p.swipeFrame:SetShown(g.swipe)
-    p.countFrame:SetShown(g.stacks)
-    p.borderFrame:SetShown(g.border)
+    ns.StyleParts(g, p, button)
     button:EnableMouse(not g.clickThrough)
     button:SetHideTooltipInCombat(g.tooltip == "outOfCombat")
     button:SetCancelAuraButtons((g.cancel and ns.CanCancel(g) and not g.clickThrough) and "RightButtonUp" or nil)
@@ -209,57 +199,13 @@ local function StyleButton(c, button)
     button:SetTooltipAnchorPoint(corner:find("TOP") and "ANCHOR_BOTTOMLEFT" or "ANCHOR_TOPLEFT")
 end
 
-local function Layer(button, level)
-    local f = CreateFrame("Frame", nil, button)
-    f:SetAllPoints(button)
-    f:SetFrameLevel(button:GetFrameLevel() + level)
-    return f
-end
-
 -- The parts of a new icon. The game calls this when it makes icons (in
 -- batches); fonts are set before the game binds texts to them.
 local function BuildButton(c, button)
-    local p = {}
+    local p = ns.BuildParts(button)
     parts[button] = p
     c.buttons[#c.buttons + 1] = button
-
-    p.bg = button:CreateTexture(nil, "BACKGROUND")
-    p.bg:SetAllPoints(button)
-    p.bg:SetColorTexture(0, 0, 0, 1)
-    p.icon = button:CreateTexture(nil, "ARTWORK")
-    p.icon:SetPoint("TOPLEFT", 1, -1)
-    p.icon:SetPoint("BOTTOMRIGHT", -1, 1)
-    p.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-
-    p.swipeFrame = Layer(button, 1)
-    p.cooldown = CreateFrame("Cooldown", nil, p.swipeFrame, "CooldownFrameTemplate")
-    p.cooldown:SetAllPoints(p.icon)
-    p.cooldown:SetDrawBling(false)
-    p.cooldown:SetDrawEdge(false)
-    p.cooldown:SetReverse(true)
-    p.cooldown:SetHideCountdownNumbers(true)
-
-    p.borderFrame = Layer(button, 2)
-    p.border = p.borderFrame:CreateTexture(nil, "OVERLAY")
-    p.border:SetAllPoints(button)
-
-    p.timeFrame = Layer(button, 3)
-    p.time = p.timeFrame:CreateFontString(nil, "OVERLAY")
-    p.time:SetPoint("BOTTOM", button, "BOTTOM", 0, 2)
-    p.countFrame = Layer(button, 3)
-    p.count = p.countFrame:CreateFontString(nil, "OVERLAY")
-    p.count:SetPoint("TOPRIGHT", button, "TOPRIGHT", -2, -2)
-    SetFont(p.time, 12)
-    SetFont(p.count, 12)
-
-    button:SetIcon(p.icon)
-    button:SetDurationCooldown(p.cooldown)
-    button:SetDurationText(p.time)
-    button:SetApplicationCount(p.count)
-    button:AddDispelTypeTexture(p.border, {
-        showWhenHarmful = true,
-        style = Enum.CustomAuraButtonDispelTypeTextureStyle.Border,
-    })
+    ns.BindParts(button, p)
     -- the game may make icons in combat; a refused change must not stop it
     local ok, err = pcall(StyleButton, c, button)
     if not ok then c.problem = c.problem or tostring(err) end
@@ -315,7 +261,7 @@ local function Configure(c, g)
         g.reverse and AuraContainerSortDirection.Reverse or AuraContainerSortDirection.Normal)
     container:SetAuraGroupMaxFrameCount("Auras", g.max)
     container:SetAuraGroupLayout("Auras", {
-        elementWidth = g.size, elementHeight = g.size,
+        elementWidth = (ns.ElementSize(g)), elementHeight = select(2, ns.ElementSize(g)),
         elementSpacing = g.spacing, lineSpacing = g.spacing,
     })
     for _, button in ipairs(c.buttons) do StyleButton(c, button) end
@@ -344,6 +290,7 @@ local function Apply()
         end
         c.box:SetShown(showBoxes)
         c.label:SetShown(showBoxes)
+        Preview(c)
     end
     for id, c in pairs(containers) do
         if not used[id] then
@@ -353,12 +300,46 @@ local function Apply()
     end
 end
 
--- Outlines of every group while the options are open
+-- Sample icons in each box while the options are open, laid out as the game
+-- lays out its icons
+local PREVIEW_MAX = 20
+
+local function Preview(c)
+    local g = c.g
+    c.preview = c.preview or {}
+    local count = (showBoxes and g.on) and math.min(g.max, PREVIEW_MAX) or 0
+    local w, h = ns.ElementSize(g)
+    local corner = Corner(g)
+    local sx = g.grow == "LEFT" and -1 or 1
+    local sy = g.rows == "DOWN" and -1 or 1
+    for i = 1, math.max(count, #c.preview) do
+        local f = c.preview[i]
+        if i <= count then
+            if not f then
+                f = CreateFrame("Frame", nil, c.holder)
+                f:SetFrameLevel(c.holder:GetFrameLevel() + 20)
+                f.parts = ns.BuildParts(f)
+                c.preview[i] = f
+            end
+            ns.StyleParts(g, f.parts, f)
+            ns.FillSample(f.parts, i)
+            local col, row = (i - 1) % g.perRow, math.floor((i - 1) / g.perRow)
+            f:ClearAllPoints()
+            f:SetPoint(corner, c.holder, corner, sx * col * (w + g.spacing), sy * row * (h + g.spacing))
+            f:Show()
+        elseif f then
+            f:Hide()
+        end
+    end
+end
+
+-- Outlines and samples of every group while the options are open
 function ns.ShowBoxes(on)
     showBoxes = on
     for _, c in pairs(containers) do
         c.box:SetShown(on)
         c.label:SetShown(on)
+        Preview(c)
     end
 end
 

@@ -171,17 +171,80 @@ local function BuildGroups(container)
     g, s = Field("rows")
     card:Add(UI.Segmented(card, L["New rows"], Opts({ { "DOWN", "Down" }, { "UP", "Up" } }), g, s))
 
-    -- icons
-    card = right:Add(1, UI.Card(right.content, L["Icons"]))
+    -- icon
+    local function Color(key)
+        return function() return G()[key] end, function() Done() end,
+            { default = function() local d = ns.LOOK_DEFAULTS[key] return { r = d.r, g = d.g, b = d.b } end }
+    end
+    local function TextCards(title, show, size, point, x, y, color)
+        card = right:Add(1, UI.Card(right.content, L[title], nil, { fold = true, folded = true }))
+        card.showIf = HasGroup
+        local on = function() return G()[show] end
+        g, s = Field(show)
+        card:Add(UI.Switch(card, L["Show"], g, s))
+        if size then
+            g, s = Field(size)
+            card:Add(UI.Slider(card, L["Text size"], 0, 32, 1, g, s, { enableIf = on,
+                format = function(v) return v == 0 and L["Auto"] or UI.px(v) end }))
+        end
+        if point then
+            g, s = Field(point)
+            card:Add(UI.Dropdown(card, L["Position"], Opts(ns.TEXT_POINTS), g, s, { enableIf = on }))
+            g, s = Field(x)
+            card:Add(UI.Slider(card, L["Move sideways"], -40, 40, 1, g, s, { enableIf = on, format = UI.px }))
+            g, s = Field(y)
+            card:Add(UI.Slider(card, L["Move up or down"], -40, 40, 1, g, s, { enableIf = on, format = UI.px }))
+        end
+        if color then
+            local cg, cs, copts = Color(color)
+            copts.enableIf = on
+            card:Add(UI.Swatch(card, L["Color"], cg, cs, copts))
+        end
+        return card, on
+    end
+
+    card = right:Add(1, UI.Card(right.content, L["Icon"], nil, { fold = true, folded = true }))
     card.showIf = HasGroup
-    g, s = Field("timer")
-    card:Add(UI.Check(card, L["Time left"], g, s))
-    g, s = Field("swipe")
-    card:Add(UI.Check(card, L["Clock sweep"], g, s))
-    g, s = Field("stacks")
-    card:Add(UI.Check(card, L["Stacks"], g, s))
+    g, s = Field("zoom")
+    card:Add(UI.Slider(card, L["Zoom"], 0, 20, 1, g, s, { format = function(v) return v .. "%" end }))
+    g, s = Field("borderSize")
+    card:Add(UI.Slider(card, L["Dark frame"], 0, 4, 1, g, s, { format = UI.px }))
     g, s = Field("border")
-    card:Add(UI.Check(card, L["Border by dispel type"], g, s, { enableIf = Kind("HARMFUL") }))
+    card:Add(UI.Switch(card, L["Border by dispel type"], g, s))
+    g, s = Field("swipe")
+    card:Add(UI.Switch(card, L["Clock sweep"], g, s))
+    local swipe = function() return G().swipe end
+    g, s = Field("swipeAlpha")
+    card:Add(UI.Slider(card, L["Sweep darkness"], 0, 100, 5, g, s, { sub = true, enableIf = swipe,
+        format = function(v) return v .. "%" end }))
+    g, s = Field("swipeReverse")
+    card:Add(UI.Switch(card, L["Sweep fills up"], g, s, { sub = true, enableIf = swipe }))
+
+    TextCards("Time left", "timer", "timerSize", "timerPoint", "timerX", "timerY")
+    TextCards("Stacks", "stacks", "stacksSize", "stacksPoint", "stacksX", "stacksY", "stacksColor")
+
+    local barCard, barOn = TextCards("Time bar", "bar")
+    g, s = Field("barSide")
+    barCard:Add(UI.Segmented(barCard, L["Side"], Opts({ { "BOTTOM", "Below the icon" }, { "TOP", "Above the icon" } }),
+        g, s, { enableIf = barOn }))
+    g, s = Field("barHeight")
+    barCard:Add(UI.Slider(barCard, L["Height"], 2, 16, 1, g, s, { enableIf = barOn, format = UI.px }))
+    g, s = Field("barTexture")
+    barCard:Add(UI.Dropdown(barCard, L["Texture"], function() return UI.MediaList("statusbar") end,
+        function() return G().barTexture ~= "" and UI.ResolveMedia(G().barTexture) or nil end, s, { enableIf = barOn }))
+    local cg, cs, copts = Color("barColor")
+    copts.enableIf = barOn
+    barCard:Add(UI.Swatch(barCard, L["Color"], cg, cs, copts))
+
+    local nameCard, nameOn = TextCards("Spell name", "spellName", "nameSize", nil, nil, nil, "nameColor")
+    g, s = Field("nameWidth")
+    nameCard:Add(UI.Slider(nameCard, L["Width"], 30, 250, 5, g, s, { enableIf = nameOn, format = UI.px }))
+
+    TextCards("Caster", "caster", "casterSize", "casterPoint", "casterX", "casterY")
+
+    -- mouse
+    card = right:Add(1, UI.Card(right.content, L["Mouse"], nil, { fold = true, folded = true }))
+    card.showIf = HasGroup
     local mouse = function() return not G().clickThrough end
     g, s = Field("clickThrough")
     card:Add(UI.Check(card, L["Click-through"], g, s, { tip = L["No tooltip and no clicks: the mouse goes to what is behind."] }))
