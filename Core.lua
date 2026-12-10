@@ -198,7 +198,9 @@ function ns.Check()
         print("  " .. line)
     end
     print("  " .. L["Debuffs on you now:"])
-    for _, line in ipairs(ns.DebuffReport and ns.DebuffReport() or {}) do
+    local ok, lines = pcall(ns.DebuffReport)
+    if not ok then lines = { "|cffff6666" .. tostring(lines) .. "|r" } end
+    for _, line in ipairs(lines or {}) do
         print("    " .. line)
     end
 end
