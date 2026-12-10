@@ -268,6 +268,7 @@ local function Configure(c, g)
 end
 
 local showBoxes = false
+local Preview   -- sample icons (below)
 
 local function Apply()
     if not ns.nativeReady then return end
@@ -304,7 +305,7 @@ end
 -- lays out its icons
 local PREVIEW_MAX = 20
 
-local function Preview(c)
+function Preview(c)
     local g = c.g
     c.preview = c.preview or {}
     local count = (showBoxes and g.on) and math.min(g.max, PREVIEW_MAX) or 0
