@@ -6,7 +6,7 @@
 -- two sides, each with its own sounds: on you, and on someone else in your
 -- group. A boss buff has one, on the unit picked for it.
 -- The game plays the sounds (see Alerts.lua). A debuff on you can also show
--- its icon, when the game lets addons pick that spell (see RaidIconPossible).
+-- its icon: the spell IDs go to the game, which decides what it draws.
 --
 -- ns.P.raid.spells[spellID] holds only what the player changed.
 -------------------------------------------------------------------------------
@@ -90,34 +90,13 @@ end
 -------------------------------------------------------------------------------
 -- What the game allows
 -------------------------------------------------------------------------------
--- An icon by spell for a debuff on you: only for spells the game never keeps
--- secret (Blizzard_AuraContainerUtil, CanApplyIdentityCandidateFilters)
-function ns.RaidIconPossible(spell)
-    if spell[3] ~= "debuff" then return false end
-    local ok, level = pcall(C_Secrets.GetSpellAuraSecrecy, spell[1])
-    return ok and level == Enum.SecrecyLevel.NeverSecret
-end
-
 -- Debuffs shown in the "Raid debuffs on you" display, by spell ID
 function ns.RaidIconSpells()
     local map = {}
     ns.EachRaidSpell(function(spell)
-        if ns.RaidGet(spell, "icon") and ns.RaidIconPossible(spell) then map[spell[1]] = true end
+        if spell[3] == "debuff" and ns.RaidGet(spell, "icon") then map[spell[1]] = true end
     end)
     return map
-end
-
--- How many known debuffs can show an icon, for the self-check
-function ns.RaidIconCount()
-    local yes, all, seen = 0, 0, {}
-    ns.EachRaidSpell(function(spell)
-        if spell[3] == "debuff" and not seen[spell[1]] then
-            seen[spell[1]] = true
-            all = all + 1
-            if ns.RaidIconPossible(spell) then yes = yes + 1 end
-        end
-    end)
-    return yes, all
 end
 
 function ns.PlayerRole()

@@ -16,7 +16,7 @@ self-check.
   its own sounds on you and on someone else in your group; a boss buff on the
   boss. Each side: a sound when it appears, stacks up or ends.
 - Presets per boss (picked, all, none), search, raid-wide defaults.
-- Raid debuffs on you: their icon, for the ones the game allows by spell.
+- Raid debuffs on you: their icon, by spell ID (per aura, in Raids).
 - Icon displays: the boss's buffs (Boss 1-5, targeted or not) and the boss
   debuffs on you, with the
   game's filters and a live preview while the options are open. Every icon
@@ -28,7 +28,6 @@ self-check.
 
 These come from the game, on purpose:
 
-- Icons by spell: only for debuffs on you that the game never hides from
-  addons (`/tauras check` says how many). Boss buffs only by the game's filters.
+- Boss buffs show only by the game's filters, not by spell.
 - A group sound does not say who got the debuff.
 - Settings change out of combat; a change made in combat applies right after.

@@ -671,10 +671,7 @@ local function BuildRaids(container)
             end
             if side == "you" then
                 g, s = SpellField("icon")
-                card:Add(UI.Switch(card, L["Show icon"], g, s, {
-                    enableIf = function() return on() and ns.RaidIconPossible(Spell()) end }))
-                card:Add(UI.Note(card, L["The game hides this debuff from addons: sound only."], { sub = true,
-                    showIf = function() return HasSpell() and not ns.RaidIconPossible(Spell()) end }))
+                card:Add(UI.Switch(card, L["Show icon"], g, s, { enableIf = on }))
             end
         else
             g, s = SpellField("unit")
