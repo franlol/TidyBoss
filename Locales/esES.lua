@@ -14,7 +14,6 @@ ns.translations.esES = {
     ["None"] = "Ninguno",
 
     -- Window
-    ["Groups"] = "Grupos",
     ["General"] = "General",
     ["Profile"] = "Perfil",
     ["Profile: %s"] = "Perfil: %s",
@@ -27,9 +26,7 @@ ns.translations.esES = {
     ["Debuffs"] = "Debufos",
     ["Crowd control"] = "Control de masas",
     ["You can dispel"] = "Puedes disipar",
-    ["Your debuffs on the target"] = "Tus debufos en el objetivo",
     ["Target buffs"] = "Bufos del objetivo",
-    ["Your debuffs on the focus"] = "Tus debufos en el foco",
 
     -- Group
     ["Shown"] = "Visible",
@@ -126,10 +123,8 @@ ns.translations.esES = {
     -- Raids
     ["From your spec"] = "Según tu especialización",
     ["Your role"] = "Tu rol",
-    ["Add boss debuffs group"] = "Añadir grupo de debufos de jefe",
     ["Boss debuffs on you"] = "Debufos de jefe sobre ti",
     ["changed"] = "cambiado",
-    ["Boss buffs"] = "Bufos del jefe",
     ["Aura"] = "Aura",
     ["Nothing found"] = "No se encontró nada",
     ["auto"] = "auto",
@@ -139,22 +134,17 @@ ns.translations.esES = {
     ["Healer"] = "Sanador",
     ["Damage"] = "Daño",
     ["Raid aura sounds"] = "Sonidos de auras de banda",
-    ["Show icon"] = "Mostrar icono",
     ["Off"] = "Desactivado",
-    ["Add boss buffs group"] = "Añadir grupo de bufos del jefe",
     ["Boss 1"] = "Jefe 1",
     ["Boss 2"] = "Jefe 2",
     ["At most every %d s"] = "Como mucho cada %d s",
     ["Every time"] = "Siempre",
     ["On you"] = "Sobre ti",
     ["Boss buff"] = "Bufo del jefe",
-    ["The game hides this debuff from addons: sound only."] = "El juego oculta este debufo a los addons: solo sonido.",
     ["Default"] = "Predeterminado",
     ["Repeat"] = "Repetir",
-    ["Only auras picked in Raids"] = "Solo auras elegidas en Bandas",
     ["Role"] = "Rol",
     ["All"] = "Todas",
-    ["Added a group: see Groups."] = "Grupo añadido: míralo en Grupos.",
     ["Only when you are"] = "Solo si eres",
     ["Boss, spell or ID"] = "Jefe, hechizo o ID",
     ["Picked"] = "Elegidas",
@@ -168,13 +158,9 @@ ns.translations.esES = {
     ["Plays for anyone in your group, without saying who."] = "Suena por cualquiera de tu grupo, sin decir quién.",
     ["Group member sounds: %d accepted, %d refused by the game"] = "Sonidos de miembros del grupo: %d aceptados, %d rechazados por el juego",
     ["Raids"] = "Bandas",
-    ["Raid debuffs"] = "Debufos de banda",
-    ["No known debuffs yet"] = "Aún no hay debufos conocidos",
-    ["Plays when the debuff lands on you. The ones you have to react to are on by default."] = "Suena cuando el debufo te cae a ti. Los que exigen reaccionar vienen activados.",
     ["Raid debuff sounds registered: %d"] = "Sonidos de debufos de banda registrados: %d",
 
     ["Icon displays"] = "Visores de iconos",
-    ["Added: see Icons."] = "Añadido: míralo en Iconos.",
 
     ["Texture"] = "Textura",
     ["Below the icon"] = "Debajo del icono",
@@ -207,9 +193,6 @@ ns.translations.esES = {
     ["Caster"] = "Lanzador",
 
     -- General
-    ["The game's frames"] = "Marcos del juego",
-    ["Hide the game's buffs"] = "Ocultar los bufos del juego",
-    ["Hide the game's debuffs"] = "Ocultar los debufos del juego",
     ["Text"] = "Texto",
     ["Font"] = "Fuente",
     ["Outline"] = "Contorno",

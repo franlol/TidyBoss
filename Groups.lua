@@ -52,7 +52,7 @@ ns.SORTS = {
 
 local GROUP_DEFAULTS = {
     name = "", on = true, unit = "player", kind = "HARMFUL",
-    filters = {}, boss = "any", maxDuration = 0, raidOnly = true,
+    filters = {}, boss = "any", maxDuration = 0,
     size = 36, spacing = 4, perRow = 10, max = 20, grow = "LEFT", rows = "DOWN",
     sort = "Default", reverse = false,
     tooltip = "always", cancel = true, clickThrough = false,
@@ -86,24 +86,24 @@ end
 -- Templates: the starting groups and the "add" menu
 -------------------------------------------------------------------------------
 ns.TEMPLATES = {
-    { key = "raidBuffs", name = "Boss buffs", set = function(g)
-        g.unit, g.kind, g.raidOnly = "target", "HELPFUL", true
+    { key = "targetBuffs", name = "Target buffs", set = function(g)
+        g.unit, g.kind = "target", "HELPFUL"
         g.size, g.perRow, g.max, g.grow = 40, 6, 6, "RIGHT"
         g.x, g.y = 0, 160
     end },
-    -- the game keeps your debuffs secret, so not by spell: every boss debuff
     { key = "bossDebuffs", name = "Boss debuffs on you", set = function(g)
-        g.unit, g.kind, g.raidOnly, g.boss = "player", "HARMFUL", false, "only"
+        g.unit, g.kind, g.boss = "player", "HARMFUL", "only"
         g.size, g.perRow, g.max, g.grow = 48, 6, 6, "RIGHT"
         g.x, g.y = 0, 220
     end },
 }
-local STARTING = { "raidBuffs", "bossDebuffs" }
+local STARTING = { "targetBuffs", "bossDebuffs" }
 
 local function NewGroup(p, key)
     local g = ns.Copy(GROUP_DEFAULTS)
     p.nextId = (p.nextId or 0) + 1
     g.id = p.nextId
+    g.display = key
     for _, t in ipairs(ns.TEMPLATES) do
         if t.key == key then
             g.name = L[t.name]
@@ -114,18 +114,22 @@ local function NewGroup(p, key)
 end
 
 -- Called for every profile that is used (Core.lua)
--- Only raid icon displays: groups of personal auras (TidyBuffs) are dropped
+-- Only TidyAuras displays (they know their template); groups of personal
+-- auras belong to TidyBuffs and are dropped
 function ns.CompleteGroups(p)
     if type(p.groups) == "table" then
         for i = #p.groups, 1, -1 do
             local g = p.groups[i]
-            if g.raidOnly == nil then
-                -- personal groups belong to TidyBuffs
-                table.remove(p.groups, i)
-            elseif g.raidOnly and g.kind == "HARMFUL" and g.unit == "player" then
-                -- picked debuffs on you never show: every boss debuff instead
-                g.raidOnly, g.boss, g.name = false, "only", L["Boss debuffs on you"]
+            if not g.display then
+                if g.raidOnly == nil then
+                    table.remove(p.groups, i)
+                elseif g.kind == "HELPFUL" then
+                    g.display, g.name = "targetBuffs", L["Target buffs"]
+                else
+                    g.display, g.boss, g.name = "bossDebuffs", "only", L["Boss debuffs on you"]
+                end
             end
+            g.raidOnly = nil
         end
         if #p.groups == 0 then p.groups = nil end
     end
@@ -168,7 +172,6 @@ local function CandidateFilters(g)
     local c = {}
     if g.kind == "HARMFUL" and g.boss ~= "any" then c.isBossAura = g.boss == "only" end
     if g.maxDuration > 0 then c.maxDuration = g.maxDuration end
-    if g.raidOnly and ns.RaidIconSpells then c.includeSpellIDs = ns.RaidIconSpells(g.kind) end
     return c
 end
 

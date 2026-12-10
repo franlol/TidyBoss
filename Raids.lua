@@ -2,9 +2,9 @@
 -- TidyAuras - Raid boss auras: settings for each spell in RaidData.lua
 --
 -- Each spell can play a sound when it appears, stacks up or ends (each with
--- its own sound), on its unit, for one role, at most once every few seconds,
--- and can show its icon in a group set to "Only auras picked in Raids".
--- The game plays the sounds and draws the icons (see Alerts.lua, Groups.lua).
+-- its own sound), on its unit, for one role, at most once every few seconds.
+-- The game plays the sounds (see Alerts.lua). Icons by spell are not
+-- possible: the game does not let addons pick boss auras by spell.
 --
 -- ns.P.raid.spells[spellID] holds only what the player changed.
 -------------------------------------------------------------------------------
@@ -32,7 +32,6 @@ function ns.RaidGet(spell, key)
     local s = Saved(spell)
     if s and s[key] ~= nil then return s[key] end
     if key == "on" then return spell.on == true end
-    if key == "icon" then return spell.icon == true end
     if key == "role" then return spell.role or "any" end
     if key == "unit" then return spell[3] == "debuff" and "player" or "target" end
     if key == "throttle" or key == "channel" then return "default" end
@@ -75,14 +74,6 @@ end
 -------------------------------------------------------------------------------
 -- What the game allows
 -------------------------------------------------------------------------------
--- An icon needs the game to match the spell: buffs on enemies always, your
--- own debuffs only when the game never hides that spell
-function ns.RaidIconPossible(spell)
-    if spell[3] == "buff" then return true end
-    local ok, level = pcall(C_Secrets.GetSpellAuraSecrecy, spell[1])
-    return ok and level == Enum.SecrecyLevel.NeverSecret
-end
-
 function ns.PlayerRole()
     local role = ns.P.raid.role
     if role ~= "auto" then return role end
@@ -107,7 +98,7 @@ function ns.EachRaidSpell(fn)
 end
 
 -------------------------------------------------------------------------------
--- Sounds to register (Alerts.lua) and icons to allow (Groups.lua)
+-- Sounds to register (Alerts.lua)
 -------------------------------------------------------------------------------
 function ns.RaidAlerts()
     local out, raid, done = {}, ns.P.raid, {}
@@ -131,19 +122,6 @@ function ns.RaidAlerts()
         end
     end)
     return out
-end
-
--- Spell IDs for a group showing only raid auras: buffs for HELPFUL, debuffs
--- for HARMFUL
-function ns.RaidIconSpells(kind)
-    local map = {}
-    local want = kind == "HELPFUL" and "buff" or "debuff"
-    ns.EachRaidSpell(function(spell)
-        if spell[3] == want and ns.RaidGet(spell, "icon") and ns.RaidIconPossible(spell) then
-            map[spell[1]] = true
-        end
-    end)
-    return map
 end
 
 -- Settings from the first version (one switch per spell)

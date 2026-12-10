@@ -156,6 +156,27 @@ local function BuildGroups(container)
     card:Add(UI.Buttons(card, { { L["Move"], MoveGroup, "accent" } }))
 
     -- filters: the game's own, so they work in combat
+    card = right:Add(1, UI.Card(right.content, L["Filters"]))
+    card.showIf = HasGroup
+    local MODES = Opts({ { "any", "Any" }, { "only", "Only" }, { "hide", "Hide" } })
+    for _, kind in ipairs({ "HELPFUL", "HARMFUL" }) do
+        for _, f in ipairs(ns.FILTERS[kind]) do
+            local key = f[1]
+            card:Add(UI.Segmented(card, L[f[2]], MODES,
+                function() return G().filters[key] end,
+                function(v)
+                    G().filters[key] = v
+                    ns.ApplyAll()
+                end, { showIf = Kind(kind) }))
+        end
+    end
+    g, s = Field("boss")
+    card:Add(UI.Segmented(card, L["Boss debuffs"], MODES, g, s, { showIf = Kind("HARMFUL") }))
+    g, s = Field("maxDuration")
+    card:Add(UI.Slider(card, L["Hide auras longer than"], 0, 600, 5, g, s,
+        { format = Seconds, tip = L["Auras without a duration hide too."] }))
+
+    -- layout
     card = right:Add(1, UI.Card(right.content, L["Layout"]))
     card.showIf = HasGroup
     g, s = Field("size")
@@ -561,14 +582,6 @@ local function BuildRaids(container)
     end, g, s, { enableIf = raidOn }))
     card:Add(UI.Buttons(card, {
         { L["Test"], function() ns.TestAlert({ sound = ns.P.raid.sound, channel = ns.P.raid.channel }) end, "accent" },
-        { L["Add boss buffs group"], function()
-            ns.AddGroup("raidBuffs")
-            ns.Print(L["Added: see Icons."])
-        end },
-        { L["Add boss debuffs group"], function()
-            ns.AddGroup("bossDebuffs")
-            ns.Print(L["Added: see Icons."])
-        end },
     }))
 
     -- Right, 2: the boss and its auras
@@ -646,12 +659,6 @@ local function BuildRaids(container)
     card:Add(UI.Dropdown(card, L["Channel"], WithDefault(Opts(ns.CHANNELS)), g, s, { enableIf = on }))
     g, s = SpellField("throttle")
     card:Add(UI.Dropdown(card, L["Repeat"], WithDefault(THROTTLES), g, s, { enableIf = on }))
-    g, s = SpellField("icon")
-    card:Add(UI.Switch(card, L["Show icon"], g, s, {
-        enableIf = function() return Spell() and ns.RaidIconPossible(Spell()) end }))
-    local iconNote = UI.Note(card, L["The game hides this debuff from addons: sound only."], {
-        sub = true, showIf = function() return Spell() and not ns.RaidIconPossible(Spell()) end })
-    card:Add(iconNote)
     card:Add(UI.Buttons(card, {
         { L["Test"], function()
             local sp = Spell()

@@ -9,6 +9,6 @@
 - [ ] Role: a tank-only alert is silent on a damage spec.
 - [ ] Repeat limit stops spam (e.g. 3 s).
 - [ ] Unit "Your group": a debuff on a teammate plays; check shows members accepted/refused.
-- [ ] Icons: boss buffs with "Show icon" appear on your target; move and resize them.
+- [ ] Icons: target buffs show on a boss; boss debuffs on you show in combat; the preview matches.
 - [ ] Reset brings a spell back to its defaults.
 - [ ] Profiles and language switch.
