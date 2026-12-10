@@ -215,6 +215,9 @@ ns.translations.esES = {
     ["none"] = "ninguno",
     ["Debuffs on you now:"] = "Debufos sobre ti ahora:",
 
+    ["Test icons off."] = "Iconos de prueba quitados.",
+    ["Test icons: top row every debuff on you, bottom row only %s (%d). /tauras test to hide."] = "Iconos de prueba: fila de arriba todos tus debufos, fila de abajo solo %s (%d). /tauras test para quitarlos.",
+
     -- General
     ["Text"] = "Texto",
     ["Font"] = "Fuente",
