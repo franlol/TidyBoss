@@ -1,0 +1,165 @@
+raid	boss	reports	spellID	name	kind	uses	reportsSeen	bossCasts
+Hyjal Summit	Bandalar, Summit Guardian	5	1250316	自然之力	buff on enemies	83	4	83
+Hyjal Summit	Bandalar, Summit Guardian	5	1286670	鐵木皮膚	buff on enemies	11	1	0
+Hyjal Summit	Bandalar, Summit Guardian	5	1250381	糾纏根鬚	debuff on players	360	4	73
+Hyjal Summit	Bandalar, Summit Guardian	5	1250387	天堂怒火	debuff on players	216	4	73
+Hyjal Summit	Old Gloomlurker	5	1271868	Writhing Agony	buff on enemies	79	4	37
+Hyjal Summit	Old Gloomlurker	5	1286670	Steelbark Skin	buff on enemies	29	4	0
+Hyjal Summit	Old Gloomlurker	5	1289927	Renewing Fog	buff on enemies	19	4	11
+Hyjal Summit	Time-Lost Battalion	5	1294092	Bear Form	buff on enemies	81	4	81
+Hyjal Summit	Time-Lost Battalion	5	1291145	신비한 개화	buff on enemies	53	2	25
+Hyjal Summit	Time-Lost Battalion	5	1291019	탈태	buff on enemies	41	4	41
+Hyjal Summit	Time-Lost Battalion	5	1291148	오색 아이기스	buff on enemies	40	2	40
+Hyjal Summit	Time-Lost Battalion	5	1291149	오색 아이기스	buff on enemies	40	2	0
+Hyjal Summit	Time-Lost Battalion	5	1313148	지옥의 불꽃	debuff on players	637	4	675
+Hyjal Summit	Time-Lost Battalion	5	1313330	신비한 개화	debuff on players	247	2	0
+Hyjal Summit	Time-Lost Battalion	5	1290729	지옥 덧불	debuff on players	203	4	47
+Hyjal Summit	Time-Lost Battalion	5	1313152	산의 저주	debuff on players	141	4	178
+Hyjal Summit	Time-Lost Battalion	5	1294208	Slow Poison	debuff on players	111	2	0
+Hyjal Summit	Time-Lost Battalion	5	1291147	위상 분쇄	debuff on players	110	2	0
+Hyjal Summit	Time-Lost Battalion	5	1313153	산의 저주	debuff on players	90	4	0
+Hyjal Summit	Time-Lost Battalion	5	1290793	혼돈의 낙인	debuff on players	77	4	88
+Hyjal Summit	Time-Lost Battalion	5	1291383	신비한 개화	debuff on players	62	2	63
+Hyjal Summit	Sylvestris Dusksong	5	1272794	Elune's Grace	buff on enemies	8	4	8
+Hyjal Summit	Sylvestris Dusksong	5	1272804	Elune's Grace	buff on enemies	8	4	7
+Hyjal Summit	Sylvestris Dusksong	5	1307007	Lightning Aura	buff on enemies	8	4	1
+Hyjal Summit	Sylvestris Dusksong	5	1272973	Ruination	debuff on players	579	4	74
+Hyjal Summit	Sylvestris Dusksong	5	1272962	Storm Leap	debuff on players	286	4	108
+Hyjal Summit	Sylvestris Dusksong	5	1272606	Rain of Arrows	debuff on players	136	4	137
+Hyjal Summit	Sylvestris Dusksong	5	1272982	Rupture	debuff on players	105	4	157
+Hyjal Summit	Anara Chillwind	5	1286114	Starfall	buff on enemies	241	4	241
+Hyjal Summit	Anara Chillwind	5	1271632	Astral Bulwark	buff on enemies	57	4	16
+Hyjal Summit	Anara Chillwind	5	1288388	Lunar Cascade	buff on enemies	57	4	16
+Hyjal Summit	Anara Chillwind	5	1289132	Astral Influence	buff on enemies	35	1	0
+Hyjal Summit	Anara Chillwind	5	1288548	Thorns Aura	buff on enemies	28	2	0
+Hyjal Summit	Anara Chillwind	5	1289138	Savage Guidance	buff on enemies	25	1	0
+Hyjal Summit	Anara Chillwind	5	1289127	Emerald Influence	buff on enemies	11	1	0
+Hyjal Summit	Anara Chillwind	5	1289134	Lunar Guidance	buff on enemies	5	1	0
+Hyjal Summit	Anara Chillwind	5	1271414	Collapsing Star	debuff on players	2046	4	2303
+Hyjal Summit	Anara Chillwind	5	1271351	Lunar Mark	debuff on players	1528	4	259
+Hyjal Summit	Anara Chillwind	5	1294914	Umbral Collapse	debuff on players	437	4	544
+Hyjal Summit	Anara Chillwind	5	1293991	Singularity	debuff on players	268	3	411
+Hyjal Summit	Anara Chillwind	5	1271352	Umbral Mark	debuff on players	163	4	31
+Hyjal Summit	Anara Chillwind	5	1270650	Lunar Fire	debuff on players	154	4	171
+Hyjal Summit	Anara Chillwind	5	1270651	Umbral Fire	debuff on players	35	4	2
+Hyjal Summit	Elder Minderel	3	1307848	Strength of the Moon	buff on enemies	247	2	184
+Hyjal Summit	Elder Minderel	3	1315286	Crystallize	buff on enemies	49	2	31
+Hyjal Summit	Elder Minderel	3	1331089	Berserk	buff on enemies	35	2	27
+Hyjal Summit	Elder Minderel	3	1293889	Crystallize	buff on enemies	12	2	11
+Hyjal Summit	Elder Minderel	3	1306794	Lunar Rage	buff on enemies	11	2	11
+Hyjal Summit	Elder Minderel	3	1288548	Thorns Aura	buff on enemies	3	2	0
+Hyjal Summit	Elder Minderel	3	1294270	Fiery Armaments	buff on enemies	3	2	0
+Hyjal Summit	Elder Minderel	3	1300821	Lucent Beam	debuff on players	141	2	144
+Hyjal Summit	Elder Minderel	3	1331079	Moonfire	debuff on players	135	2	23
+Hyjal Summit	Elder Minderel	3	1307882	Debilitate	debuff on players	46	2	58
+Hyjal Summit	Elder Minderel	3	1288559	Bloom	debuff on players	41	1	0
+Hyjal Summit	Elder Minderel	3	1288560	Wither	debuff on players	34	1	0
+Hyjal Summit	Elder Minderel	3	1288558	Enfeeble	debuff on players	33	1	0
+Hyjal Summit	Elder Minderel	3	1288561	Faerie Fire	debuff on players	17	2	17
+Hyjal Summit	Elder Minderel	3	1289941	Cyclonic Winds	debuff on players	6	1	0
+Hyjal Summit	Elder Minderel	3	1290040	Enfeeble	debuff on players	3	1	0
+Hyjal Summit	Tracker Stillwind	2	1288961	Multi-Shot	buff on enemies	7	1	7
+Hyjal Summit	Tracker Stillwind	2	1335354	[DNT] Gusting Wind	buff on enemies	7	1	3
+Hyjal Summit	Tracker Stillwind	2	1294270	Fiery Armaments	buff on enemies	4	1	0
+Hyjal Summit	Tracker Stillwind	2	1294274	Frosted Armaments	buff on enemies	3	1	0
+Hyjal Summit	Tracker Stillwind	2	1289375	Biting Chill	debuff on players	60	1	85
+Hyjal Summit	Tracker Stillwind	2	1294444	Freezing Trap	debuff on players	44	1	45
+Hyjal Summit	Tracker Stillwind	2	1287976	Serrated Barb	debuff on players	36	1	9
+Hyjal Summit	Tracker Stillwind	2	1294353	Freezing Trap	debuff on players	27	1	0
+Hyjal Summit	Tracker Stillwind	2	1294273	Chilling Blade	debuff on players	13	1	0
+Hyjal Summit	Tracker Stillwind	2	1288908	Pierce Armor	debuff on players	5	1	0
+Hyjal Summit	Ancient of Decay	5	1258974	부패 작용	buff on enemies	49	4	0
+Hyjal Summit	Ancient of Decay	5	1258971	진균증	debuff on players	647	4	0
+Hyjal Summit	Ancient of Decay	5	1258753	포자 상흔	debuff on players	461	4	0
+Hyjal Summit	Ancient of Decay	5	1258572	썩어가는 숨결	debuff on players	97	4	132
+Hyjal Summit	Gharalis the Abyssal	5	1287664	Unstable Possession	buff on enemies	12	4	0
+Hyjal Summit	Gharalis the Abyssal	5	1263086	Boiling Scream	debuff on players	1214	4	74
+Hyjal Summit	Gharalis the Abyssal	5	1298627	Reeking Miasma	debuff on players	300	4	105
+Hyjal Summit	Gharalis the Abyssal	5	1263738	Rotting Spit	debuff on players	248	4	273
+Hyjal Summit	Gharalis the Abyssal	5	1287735	Piercing Wail	debuff on players	69	4	4
+Hyjal Summit	Gharalis the Abyssal	5	1263129	Vicious Bite	debuff on players	48	4	87
+Hyjal Summit	Kathris the Haunted	5	1270187	Soul Vigor	buff on enemies	494	4	494
+Hyjal Summit	Kathris the Haunted	5	1269872	Haunt	buff on enemies	130	4	130
+Hyjal Summit	Kathris the Haunted	5	1270498	Soul Tether	buff on enemies	71	4	1
+Hyjal Summit	Kathris the Haunted	5	1270427	Malady	debuff on players	4290	4	240
+Hyjal Summit	Kathris the Haunted	5	1289433	Shadow Vent	debuff on players	958	4	980
+Hyjal Summit	Kathris the Haunted	5	1289435	Tortured Mind	debuff on players	537	4	87
+Hyjal Summit	Kathris the Haunted	5	1269546	Shriek	debuff on players	241	3	0
+Hyjal Summit	Kathris the Haunted	5	1286298	Soul Rip	debuff on players	224	3	0
+Hyjal Summit	Kathris the Haunted	5	1269555	Soul Rip	debuff on players	160	4	0
+Hyjal Summit	Kathris the Haunted	5	1286299	Soul Rip	debuff on players	110	3	0
+Hyjal Summit	Kathris the Haunted	5	1269404	Shrouding Bolt	debuff on players	89	4	162
+Hyjal Summit	Kathris the Haunted	5	1294620	Aura of Fear	debuff on players	54	4	0
+Hyjal Summit	Kathris the Haunted	5	1280353	Consecration	debuff on players	6	2	0
+Hyjal Summit	Kathris the Haunted	5	1278759	Hurricane	debuff on players	4	2	0
+Hyjal Summit	Kathris the Haunted	5	1311680	Curse of the Elements	debuff on players	4	2	0
+Hyjal Summit	Kathris the Haunted	5	1334709	Explosive Trap	debuff on players	4	2	0
+Hyjal Summit	Kathris the Haunted	5	1277455	Confounding Flash	debuff on players	2	2	0
+Hyjal Summit	Kathris the Haunted	5	1289434	Cause Insanity	debuff on players	2	2	0
+Hyjal Summit	Council of Thorns	3	1280634	Tranquility	buff on enemies	1712	2	54
+Hyjal Summit	Council of Thorns	3	1289145	Empowering Roar	buff on enemies	1516	2	0
+Hyjal Summit	Council of Thorns	3	1289128	Barkskin	buff on enemies	214	2	206
+Hyjal Summit	Council of Thorns	3	1280564	Rejuvenation	buff on enemies	198	2	198
+Hyjal Summit	Council of Thorns	3	1289136	Dire Cat Form	buff on enemies	66	2	66
+Hyjal Summit	Council of Thorns	3	1289137	Dire Bear Form	buff on enemies	62	2	0
+Hyjal Summit	Council of Thorns	3	1289238	Tiger's Fury	buff on enemies	62	2	0
+Hyjal Summit	Council of Thorns	3	1289143	Stun	buff on enemies	54	2	0
+Hyjal Summit	Council of Thorns	3	1289127	Emerald Influence	buff on enemies	2	2	0
+Hyjal Summit	Council of Thorns	3	1289132	Astral Influence	buff on enemies	2	2	0
+Hyjal Summit	Council of Thorns	3	1289134	Lunar Guidance	buff on enemies	2	2	0
+Hyjal Summit	Council of Thorns	3	1289138	Savage Guidance	buff on enemies	2	2	0
+Hyjal Summit	Council of Thorns	3	1289126	Emerald Weakness	debuff on players	1912	2	0
+Hyjal Summit	Council of Thorns	3	1289131	Astral Weakness	debuff on players	1302	2	0
+Hyjal Summit	Council of Thorns	3	1289133	Mass Insect Swarm	debuff on players	702	2	82
+Hyjal Summit	Council of Thorns	3	1289130	Hurricane	debuff on players	370	2	0
+Hyjal Summit	Council of Thorns	3	1335345	Arcane Weakness	debuff on players	250	2	258
+Hyjal Summit	Council of Thorns	3	1280468	Moonfire	debuff on players	234	2	256
+Hyjal Summit	Council of Thorns	3	1289140	Rake	debuff on players	88	2	126
+Hyjal Summit	Council of Thorns	3	1289141	Rip	debuff on players	40	2	64
+Hyjal Summit	Nythus the Dreambound	3	1270257	Rootbound Agony	buff on enemies	4	2	2
+Hyjal Summit	Nythus the Dreambound	3	1270643	Unstable Dream	buff on enemies	4	2	0
+Hyjal Summit	Nythus the Dreambound	3	1270648	Dreamless Waking	buff on enemies	4	2	4
+Hyjal Summit	Nythus the Dreambound	3	1334278	Crushing Embrace	debuff on players	270	2	90
+Hyjal Summit	Nythus the Dreambound	3	1270810	Unstable Dream	debuff on players	108	2	0
+Hyjal Summit	Nythus the Dreambound	3	1271000	Crushing Brambles	debuff on players	90	2	0
+Hyjal Summit	Nythus the Dreambound	3	1280353	Consecration	debuff on players	46	2	0
+Hyjal Summit	Nythus the Dreambound	3	1315237	Breath of Decay	debuff on players	40	2	30
+Hyjal Summit	Nythus the Dreambound	3	1316697	Wrack	debuff on players	22	2	0
+Hyjal Summit	Nythus the Dreambound	3	1325758	Death Mark	debuff on players	22	2	0
+Hyjal Summit	Nythus the Dreambound	3	1318944	Blackhand's Breadth	debuff on players	6	2	0
+Hyjal Summit	Nythus the Dreambound	3	1311680	Curse of the Elements	debuff on players	2	2	0
+Hyjal Summit	The Wild King	4	1268774	Dread Raven Form	buff on enemies	75	4	0
+Hyjal Summit	The Wild King	4	1268815	Spider Form	buff on enemies	75	4	0
+Hyjal Summit	The Wild King	4	1268826	Thunder Lizard Form	buff on enemies	70	4	0
+Hyjal Summit	The Wild King	4	1269047	Convoke the Spirits	buff on enemies	40	4	0
+Hyjal Summit	The Wild King	4	1269045	Dreamfall	buff on enemies	39	4	0
+Hyjal Summit	The Wild King	4	1269048	Assimilation	buff on enemies	32	4	0
+Hyjal Summit	The Wild King	4	1269150	Wild Form	buff on enemies	32	4	0
+Hyjal Summit	The Wild King	4	1269624	Malignancy	debuff on players	1547	4	318
+Hyjal Summit	The Wild King	4	1327369	Fixate	debuff on players	913	4	1199
+Hyjal Summit	The Wild King	4	1327341	Dreamfall	debuff on players	835	4	1233
+Hyjal Summit	The Wild King	4	1269585	Dreadful Screech	debuff on players	447	4	0
+Hyjal Summit	The Wild King	4	1269603	Dire Laceration	debuff on players	286	4	286
+Hyjal Summit	The Wild King	4	1269877	Savage Slam	debuff on players	168	4	0
+Hyjal Summit	The Wild King	4	1269532	Assimilation	debuff on players	160	4	0
+Barrow Deeps	Well of Sorrow	3	1334683	Frost Aura	buff on enemies	5	2	0
+Barrow Deeps	Well of Sorrow	3	1335469	Berserk	buff on enemies	4	2	0
+Barrow Deeps	Well of Sorrow	3	1293537	압도적인 힘	debuff on players	3842	3	0
+Barrow Deeps	Amethrax	3	1305867	정동석 파동	debuff on players	709	3	70
+Barrow Deeps	Amethrax	3	1306262	불안정한 자수정	debuff on players	196	3	0
+Barrow Deeps	Amethrax	3	1303673	삐죽삐죽한 상처	debuff on players	104	3	0
+Barrow Deeps	Amethrax	3	1300193	얼음 회오리	debuff on players	6	2	3
+Barrow Deeps	Ravus and Darlissa	0		(no data)				
+Barrow Deeps	Elder Tangleclaw	3	1299004	사나운 공격	buff on enemies	401	3	0
+Barrow Deeps	Elder Tangleclaw	3	1298921	발화의 화염	buff on enemies	148	3	0
+Barrow Deeps	Elder Tangleclaw	3	1298962	사나운 공격	buff on enemies	35	3	35
+Barrow Deeps	Elder Tangleclaw	3	1299020	대지의 부름	buff on enemies	30	3	30
+Barrow Deeps	Elder Tangleclaw	3	1301177	파괴의 물	debuff on players	61	3	0
+Barrow Deeps	Del'lynar Songwood	0		(no data)				
+Barrow Deeps	Khalith the Dreadspinner	3	1292328	파멸을 부르는 역병	debuff on players	1337	3	153
+Barrow Deeps	Khalith the Dreadspinner	3	1308207	시선 고정	debuff on players	236	3	238
+Barrow Deeps	Sonya Darkhollow	0		(no data)				
+Barrow Deeps	Chillhowl	3	1302882	혹한의 돌풍	buff on enemies	32	3	18
+Barrow Deeps	Chillhowl	3	1311628	눈보라	debuff on players	319	3	0
+Barrow Deeps	Chillhowl	3	1302609	지독한 한기	debuff on players	284	3	0
+Barrow Deeps	Chillhowl	3	1305338	눈더미	debuff on players	10	3	0

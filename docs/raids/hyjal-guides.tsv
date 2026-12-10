@@ -1,0 +1,45 @@
+boss	ability	spellID	type	description
+Bandalar	Entangling Roots	1250381	debuff-on-players	Root 9 s after 3 s cast; magic dispel
+Bandalar	Heaven's Wrath	1250387	debuff-on-players	Mark; ~5 s later 2980 Nature to target and 10 yd
+Bandalar	Wild Slash	1250494	damage	15 yd frontal cone ~every 20 s
+Bandalar	Force of Nature	1250316	add	Treants
+Bandalar	Barkskin	1250467	buff-on-boss	Absorb shield
+Bandalar	Tranquility	1250468	cast	Channel heal
+Ancient of Decay	Marked for Detonation	1258041	debuff-on-players	5 s mark, move away
+Ancient of Decay	Mycosis	1258971	debuff-on-players	Disease 515/s up to 5 min; dispel
+Ancient of Decay	Rotting Breath	1258572	damage	Frontal; -25% healing received 30 s
+Ancient of Decay	Spore-Scarred	1258753	debuff-on-players	+20% Nature taken
+Time-Lost Battalion	Time-Lost Arrow	1294121/1294122	damage	Physical shot
+Time-Lost Battalion	Summon Troops	1291629	add	Summons
+Time-Lost Battalion	Chaos Brand		debuff-on-players	8 s fire, leaves fel fire
+Time-Lost Battalion	Fel Kindling		debuff-on-players	Magic 515/s 20 s
+Time-Lost Battalion	Arcane Bloom		debuff-on-players	937 Arcane/s; dispel
+Time-Lost Battalion	Astraea bomb		debuff-on-players	Carry away from raid
+Sylvestris Dusksong	Elune's Grace	1272794	buff-on-boss	-99% damage taken
+Sylvestris Dusksong	Everlasting Bond	1272446	other	Shared health
+Sylvestris Dusksong	Stormcharged	1299303	other	Unknown
+Old Gloomlurker	Renewing Fog	1289927	other	Heals carrier 10%/s
+Gharalis the Abyssal	Rotting Spit	1263738	debuff-on-players	Nature DoT
+Gharalis the Abyssal	Unstable Possession	1287664	buff-on-boss	+5% dealt, +20% taken
+Kathris the Haunted	Soul Tether	1270498	cast	Souls apply Malady
+Kathris the Haunted	Aura of Fear	1294620	debuff-on-players	Fear
+Anara Chillwind	Lunar Mark	1271351	debuff-on-players	Leaves collapsing star on removal
+Anara Chillwind	Umbral Mark	1271352	debuff-on-players	Leaves Umbral Void on removal
+Anara Chillwind	Starfall	1286114	damage	Stars at random players
+Anara Chillwind	Lunar Cascade	1288388	damage	Knockback
+Anara Chillwind	Singularity	1293989	cast	Pull; falling in kills
+Elder Minderel	Crystallize	1293889	other	Boss stunned, +25% Fire taken
+Tracker Stillwind	Pierce Armor		debuff-on-players	Tank -75% armor 15 s
+Tracker Stillwind	Freezing Trap		damage	6 s stun
+Council of Thorns	Moonfire		debuff-on-players	Leaves arcane well on end
+Council of Thorns	Mass Insect Swarm		debuff-on-players	Poison, -25% hit
+Nythus the Dreambound	Marked for Detonation	1258118	debuff-on-players	No details
+Nythus the Dreambound	Dreamless Waking	1270648	other	Boss stunned, +100% taken
+Nythus the Dreambound	Unstable Dream	1270810	other	Players: +1000% mana regen, +15% haste
+Nythus the Dreambound	Emerald Stasis	1319611	other	Assigned player communes
+The Wild King	Convoke the Spirits	1269047	add	Wild Spirit every 8 s
+The Wild King	Wild Form	1269150	phase	At 45%
+The Wild King	Dreadful Screech	1269585	debuff-on-players	Fear 30 yd
+The Wild King	Dire Laceration	1269603	debuff-on-players	Bleed, -50% healing
+The Wild King	Kingly Conviction	1294510	buff-on-boss	-100% damage taken
+The Wild King	Royal Defiance	1298874	buff-on-boss	+20% damage, +10% haste

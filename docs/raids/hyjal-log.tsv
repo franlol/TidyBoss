@@ -1,0 +1,11 @@
+boss	encounterID	tries	kills	spellID	name	sources	kind	auraType	onPlayers	onNPCs	casts	hitsOnPlayers	maxStack	avgDuration	triesSeen
+Gharalis the Abyssal	3345	5	0	1263086	Boiling Scream	Gharalis the Abyssal	debuff on players	DEBUFF	289	0	20	3007	1	34.2	5
+Gharalis the Abyssal	3345	5	0	1263129	Vicious Bite	Gharalis the Abyssal	debuff on players	DEBUFF	12	0	22	187	1	14.7	5
+Gharalis the Abyssal	3345	5	0	1263738	Rotting Spit	Gharalis the Abyssal	debuff on players	DEBUFF	48	0	54	31	1	1.1	5
+Gharalis the Abyssal	3345	5	0	1298627	Reeking Miasma	Gharalis the Abyssal	debuff on players	DEBUFF	77	0	27	0	1	6.6	5
+Gharalis the Abyssal	3345	5	0	1263733	Rotting Spit	Gharalis the Abyssal	damage		0	0	0	83	1		5
+Gharalis the Abyssal	3345	5	0	1263726	Rotting Spit	Gharalis the Abyssal	cast		0	0	28	0	1		5
+Gharalis the Abyssal	3345	5	0	1287664	Unstable Possession	Gharalis the Abyssal	buff on NPCs	BUFF	0	1	1	0	1		1
+Gharalis the Abyssal	3345	5	0	10494	Mana Spring	Mana Spring Totem IV	cast		0	0	0	0	1		1
+Gharalis the Abyssal	3345	5	0	10436	Attack	Searing Totem VI	cast		0	0	0	0	1		1
+Gharalis the Abyssal	3345	5	0	1787	Stealth	Gharalis the Abyssal	cast		0	0	0	0	1		1
