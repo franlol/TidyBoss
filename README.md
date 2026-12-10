@@ -1,7 +1,8 @@
 # TidyAuras
 
 Raid boss auras for WoW Forever: a sound when a boss aura lands on you or
-your group, and icon displays for the boss's buffs and the debuffs on you. The game plays the sounds and draws the icons, so both work in combat.
+your group, and icon displays for the boss's buffs and the debuffs on you.
+The game plays the sounds and draws the icons, so both work in combat.
 
 Type `/tidyauras` or `/tauras` to open the options. `/tauras check` prints a
 self-check.
@@ -16,9 +17,8 @@ self-check.
   boss. Each side: a sound when it appears, stacks up or ends.
 - Presets per boss (picked, all, none), search, raid-wide defaults.
 - Icon displays: the boss's buffs (Boss 1-5, targeted or not) and every
-  debuff on you, with the
-  game's filters and a live preview while the options are open. Every icon
-  part can be styled and placed: zoom and frame, timer, stacks, clock sweep,
+  debuff on you, with the game's filters and a live preview while the
+  options are open. Every icon part can be styled and placed: zoom and frame, timer, stacks, clock sweep,
   time bar, spell name, caster, dispel border.
 - Profiles per character, English and Spanish.
 
