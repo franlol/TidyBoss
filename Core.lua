@@ -174,15 +174,12 @@ end)
 
 -------------------------------------------------------------------------------
 -- /tidyauras or /tauras: the options. "check": a plain-words self-check.
--- "test <spell ID>": test icons for one debuff on you (Groups.lua).
 -------------------------------------------------------------------------------
 SLASH_TIDYAURAS1 = "/tidyauras"
 SLASH_TIDYAURAS2 = "/tauras"
 SlashCmdList.TIDYAURAS = function(msg)
     msg = strtrim(msg or ""):lower()
     if msg == "check" then return ns.Check() end
-    local test = msg:match("^test%s*(%d*)$")
-    if test then return ns.TestIcons(tonumber(test)) end
     ns.ToggleOptions()
 end
 

@@ -5,8 +5,9 @@
 -- its own sound), for one role, at most once every few seconds. A debuff has
 -- two sides, each with its own sounds: on you, and on someone else in your
 -- group. A boss buff has one, on the unit picked for it.
--- The game plays the sounds (see Alerts.lua). A debuff on you can also show
--- its icon: the spell IDs go to the game, which decides what it draws.
+-- The game plays the sounds (see Alerts.lua). Icons by spell are not
+-- possible: the game does not let addons pick boss auras by spell (tested in
+-- game with debuffs on you); the icon displays use the game's filters.
 --
 -- ns.P.raid.spells[spellID] holds only what the player changed.
 -------------------------------------------------------------------------------
@@ -44,7 +45,7 @@ end
 function ns.RaidGet(spell, key)
     local s = Saved(spell)
     if s and s[key] ~= nil then return s[key] end
-    if key == "onYou" or key == "icon" then return true end
+    if key == "onYou" then return true end
     if key == "onOthers" then return false end
     key = key:gsub("^others_", "")
     if key == "on" then return spell.on == true end
@@ -90,15 +91,6 @@ end
 -------------------------------------------------------------------------------
 -- What the game allows
 -------------------------------------------------------------------------------
--- Debuffs shown in the "Raid debuffs on you" display, by spell ID
-function ns.RaidIconSpells()
-    local map = {}
-    ns.EachRaidSpell(function(spell)
-        if spell[3] == "debuff" and ns.RaidGet(spell, "icon") then map[spell[1]] = true end
-    end)
-    return map
-end
-
 function ns.PlayerRole()
     local role = ns.P.raid.role
     if role ~= "auto" then return role end

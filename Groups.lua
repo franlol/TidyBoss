@@ -92,19 +92,15 @@ ns.TEMPLATES = {
         g.size, g.perRow, g.max, g.grow = 40, 6, 6, "RIGHT"
         g.x, g.y = 0, 160
     end },
-    -- the known raid debuffs the game lets addons pick by spell (Raids page)
-    { key = "raidDebuffs", name = "Raid debuffs on you", set = function(g)
+    -- every debuff on you: the game does not let addons pick debuffs on you
+    -- by spell, only by its own filters (boss, dispellable, cast by you...)
+    { key = "myDebuffs", name = "Debuffs on you", set = function(g)
         g.unit, g.kind, g.boss = "player", "HARMFUL", "any"
-        g.size, g.perRow, g.max, g.grow = 56, 4, 4, "RIGHT"
-        g.x, g.y = 0, 280
-    end },
-    { key = "bossDebuffs", name = "Boss debuffs on you", set = function(g)
-        g.unit, g.kind, g.boss = "player", "HARMFUL", "only"
         g.size, g.perRow, g.max, g.grow = 48, 6, 6, "RIGHT"
         g.x, g.y = 0, 220
     end },
 }
-local STARTING = { "bossBuffs", "raidDebuffs", "bossDebuffs" }
+local STARTING = { "bossBuffs", "myDebuffs" }
 
 local function NewGroup(p, key)
     local g = ns.Copy(GROUP_DEFAULTS)
@@ -133,10 +129,16 @@ function ns.CompleteGroups(p)
                 elseif g.kind == "HELPFUL" then
                     g.display = "bossBuffs"
                 else
-                    g.display, g.boss, g.name = "bossDebuffs", "only", L["Boss debuffs on you"]
+                    g.display = "bossDebuffs"
                 end
             end
             g.raidOnly = nil
+            -- debuffs on you by spell never showed: one display of every debuff
+            if g.display == "raidDebuffs" then
+                table.remove(p.groups, i)
+            elseif g.display == "bossDebuffs" then
+                g.display, g.boss, g.name = "myDebuffs", "any", L["Debuffs on you"]
+            end
             if g.display == "targetBuffs" or (g.display == "bossBuffs" and g.unit == "target") then
                 g.display, g.unit, g.name = "bossBuffs", "boss1", L["Boss buffs"]
             end
@@ -146,13 +148,8 @@ function ns.CompleteGroups(p)
     if type(p.groups) ~= "table" then
         p.groups = {}
         for _, key in ipairs(STARTING) do p.groups[#p.groups + 1] = NewGroup(p, key) end
-        p.hasRaidDebuffs = true
     end
-    -- profiles made before the raid debuffs display get it once
-    if not p.hasRaidDebuffs then
-        table.insert(p.groups, 2, NewGroup(p, "raidDebuffs"))
-        p.hasRaidDebuffs = true
-    end
+    p.hasRaidDebuffs = nil
     for _, g in ipairs(p.groups) do ns.Fill(g, GROUP_DEFAULTS) end
 end
 
@@ -187,14 +184,6 @@ end
 local function CandidateFilters(g)
     local c = {}
     if g.kind == "HARMFUL" and g.boss ~= "any" then c.isBossAura = g.boss == "only" end
-    -- raid debuffs by spell; the boss debuffs display leaves them to it
-    if g.testSpell then
-        c.includeSpellIDs = { [g.testSpell] = true }
-    elseif g.display == "raidDebuffs" then
-        c.includeSpellIDs = ns.RaidIconSpells()
-    elseif g.display == "bossDebuffs" and next(ns.RaidIconSpells()) then
-        c.excludeSpellIDs = ns.RaidIconSpells()
-    end
     if g.maxDuration > 0 then c.maxDuration = g.maxDuration end
     return c
 end
@@ -476,40 +465,6 @@ function ns.DebuffReport()
     end
     if #lines == 0 then lines[1] = L["none"] end
     return lines
-end
-
--- /tauras test <spell ID>: two rows in the middle of the screen, every
--- debuff on you (top) and only that spell (bottom). The top row shows the
--- display works; the bottom one, whether the game accepts the spell ID.
-local tests = {}
-function ns.TestIcons(spellID)
-    if InCombatLockdown() then return ns.Print(L["Changes wait for the end of combat."]) end
-    for _, c in ipairs(tests) do
-        c.container:SetEnabled(false)
-        c.holder:Hide()
-    end
-    if not spellID then
-        tests = {}
-        return ns.Print(L["Test icons off."])
-    end
-    if #tests == 0 then
-        for i, y in ipairs({ 40, -40 }) do
-            local g = ns.Copy(GROUP_DEFAULTS)
-            g.id, g.name, g.unit, g.kind, g.boss = "test" .. i, "", "player", "HARMFUL", "any"
-            g.size, g.max, g.perRow, g.x, g.y = 48, 8, 8, 0, y
-            tests[i] = CreateContainer(g)
-            tests[i].g = g
-            containers[g.id] = nil   -- not a saved display
-        end
-    end
-    tests[2].g.testSpell = spellID
-    for _, c in ipairs(tests) do
-        pcall(Configure, c, c.g)
-        c.holder:Show()
-        c.container:SetEnabled(true)
-    end
-    ns.Print(L["Test icons: top row every debuff on you, bottom row only %s (%d). /tauras test to hide."]
-        :format(C_Spell.GetSpellName(spellID) or "?", spellID))
 end
 
 function ns.ReportProblems()

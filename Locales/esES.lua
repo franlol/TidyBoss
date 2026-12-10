@@ -123,7 +123,7 @@ ns.translations.esES = {
     -- Raids
     ["From your spec"] = "Según tu especialización",
     ["Your role"] = "Tu rol",
-    ["Boss debuffs on you"] = "Debufos de jefe sobre ti",
+    ["Debuffs on you"] = "Debufos sobre ti",
     ["changed"] = "cambiado",
     ["Aura"] = "Aura",
     ["Nothing found"] = "No se encontró nada",
@@ -206,8 +206,6 @@ ns.translations.esES = {
     ["On someone else in your group"] = "En otro miembro de tu grupo",
     ["On the boss"] = "En el jefe",
 
-    ["Raid debuffs on you"] = "Debufos de banda sobre ti",
-    ["Show icon"] = "Mostrar icono",
 
     ["(secret right now: check out of combat)"] = "(secreto ahora: compruébalo fuera de combate)",
     ["boss debuff"] = "debufo de jefe",
@@ -215,8 +213,6 @@ ns.translations.esES = {
     ["none"] = "ninguno",
     ["Debuffs on you now:"] = "Debufos sobre ti ahora:",
 
-    ["Test icons off."] = "Iconos de prueba quitados.",
-    ["Test icons: top row every debuff on you, bottom row only %s (%d). /tauras test to hide."] = "Iconos de prueba: fila de arriba todos tus debufos, fila de abajo solo %s (%d). /tauras test para quitarlos.",
 
     -- General
     ["Text"] = "Texto",
