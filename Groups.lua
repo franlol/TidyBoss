@@ -92,13 +92,19 @@ ns.TEMPLATES = {
         g.size, g.perRow, g.max, g.grow = 40, 6, 6, "RIGHT"
         g.x, g.y = 0, 160
     end },
+    -- the known raid debuffs the game lets addons pick by spell (Raids page)
+    { key = "raidDebuffs", name = "Raid debuffs on you", set = function(g)
+        g.unit, g.kind, g.boss = "player", "HARMFUL", "any"
+        g.size, g.perRow, g.max, g.grow = 56, 4, 4, "RIGHT"
+        g.x, g.y = 0, 280
+    end },
     { key = "bossDebuffs", name = "Boss debuffs on you", set = function(g)
         g.unit, g.kind, g.boss = "player", "HARMFUL", "only"
         g.size, g.perRow, g.max, g.grow = 48, 6, 6, "RIGHT"
         g.x, g.y = 0, 220
     end },
 }
-local STARTING = { "bossBuffs", "bossDebuffs" }
+local STARTING = { "bossBuffs", "raidDebuffs", "bossDebuffs" }
 
 local function NewGroup(p, key)
     local g = ns.Copy(GROUP_DEFAULTS)
@@ -140,6 +146,12 @@ function ns.CompleteGroups(p)
     if type(p.groups) ~= "table" then
         p.groups = {}
         for _, key in ipairs(STARTING) do p.groups[#p.groups + 1] = NewGroup(p, key) end
+        p.hasRaidDebuffs = true
+    end
+    -- profiles made before the raid debuffs display get it once
+    if not p.hasRaidDebuffs then
+        table.insert(p.groups, 2, NewGroup(p, "raidDebuffs"))
+        p.hasRaidDebuffs = true
     end
     for _, g in ipairs(p.groups) do ns.Fill(g, GROUP_DEFAULTS) end
 end
@@ -175,6 +187,12 @@ end
 local function CandidateFilters(g)
     local c = {}
     if g.kind == "HARMFUL" and g.boss ~= "any" then c.isBossAura = g.boss == "only" end
+    -- raid debuffs by spell; the boss debuffs display leaves them to it
+    if g.display == "raidDebuffs" then
+        c.includeSpellIDs = ns.RaidIconSpells()
+    elseif g.display == "bossDebuffs" and next(ns.RaidIconSpells()) then
+        c.excludeSpellIDs = ns.RaidIconSpells()
+    end
     if g.maxDuration > 0 then c.maxDuration = g.maxDuration end
     return c
 end

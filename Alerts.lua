@@ -138,6 +138,9 @@ function ns.AlertReport()
     if ns.soundsWaiting then lines[1] = L["Sounds wait until auras are no longer secret."] end
     if ns.P.raid.on and not ns.soundsWaiting then
         lines[#lines + 1] = L["Raid debuff sounds registered: %d"]:format(ns.raidRegistered or 0)
+        if ns.RaidIconCount then
+            lines[#lines + 1] = L["Raid debuffs that can show an icon: %d of %d"]:format(ns.RaidIconCount())
+        end
     end
     if (ns.groupAccepted or 0) + (ns.groupRefused or 0) > 0 then
         lines[#lines + 1] = L["Group member sounds: %d accepted, %d refused by the game"]:format(ns.groupAccepted, ns.groupRefused)

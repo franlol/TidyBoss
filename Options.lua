@@ -669,6 +669,13 @@ local function BuildRaids(container)
             if side == "others" then
                 card:Add(UI.Note(card, L["Plays for anyone in your group, without saying who."], { sub = true }))
             end
+            if side == "you" then
+                g, s = SpellField("icon")
+                card:Add(UI.Switch(card, L["Show icon"], g, s, {
+                    enableIf = function() return on() and ns.RaidIconPossible(Spell()) end }))
+                card:Add(UI.Note(card, L["The game hides this debuff from addons: sound only."], { sub = true,
+                    showIf = function() return HasSpell() and not ns.RaidIconPossible(Spell()) end }))
+            end
         else
             g, s = SpellField("unit")
             card:Add(UI.Dropdown(card, L["Unit"], Opts({ { "boss1", "Boss 1" }, { "boss2", "Boss 2" }, { "boss3", "Boss 3" },

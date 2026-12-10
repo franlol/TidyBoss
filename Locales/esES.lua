@@ -206,6 +206,11 @@ ns.translations.esES = {
     ["On someone else in your group"] = "En otro miembro de tu grupo",
     ["On the boss"] = "En el jefe",
 
+    ["Raid debuffs on you"] = "Debufos de banda sobre ti",
+    ["Show icon"] = "Mostrar icono",
+    ["The game hides this debuff from addons: sound only."] = "El juego oculta este debufo a los addons: solo sonido.",
+    ["Raid debuffs that can show an icon: %d of %d"] = "Debufos de banda que pueden mostrar icono: %d de %d",
+
     -- General
     ["Text"] = "Texto",
     ["Font"] = "Fuente",
