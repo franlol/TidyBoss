@@ -456,6 +456,9 @@ end
 
 function ns.DebuffReport()
     local lines = {}
+    if C_Secrets.ShouldAurasBeSecret() then
+        return { L["(secret right now: check out of combat)"] }
+    end
     for i = 1, 40 do
         local a = C_UnitAuras.GetAuraDataByIndex("player", i, "HARMFUL")
         if not a then break end
