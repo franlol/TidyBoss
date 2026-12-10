@@ -10,11 +10,40 @@
 local _, ns = ...
 local L = ns.L
 
+-- ns.P.alerts[i] = { on, spell (ID), name, unit, when, sound, channel }: your
+-- own spells, besides the raid auras (Raids.lua)
+ns.defaults.alerts = {}
+
 -- The game's raid warning sound, always in the list
 ns.RAID_WARNING = 567397
 
 ns.CHANNELS = { { "Master", "Master" }, { "SFX", "Effects" }, { "Music", "Music" },
     { "Ambience", "Ambience" }, { "Dialog", "Dialog" } }
+
+function ns.NewAlert()
+    local alerts = ns.P.alerts
+    alerts[#alerts + 1] = { on = true, unit = "player", when = "Added",
+        sound = ns.RAID_WARNING, channel = "Master" }
+    return #alerts
+end
+
+function ns.RemoveAlert(i)
+    table.remove(ns.P.alerts, i)
+    ns.ApplyAll()
+end
+
+-- A spell from its name or ID (out of combat), or nil
+function ns.ResolveSpell(text)
+    text = text and strtrim(text) or ""
+    if text == "" then return nil end
+    local info = C_Spell.GetSpellInfo(tonumber(text) or text)
+    if not info or issecretvalue(info.spellID) then return nil end
+    return info.spellID, info.name
+end
+
+function ns.SpellIcon(alert)
+    return alert.spell and C_Spell.GetSpellTexture(alert.spell) or nil
+end
 
 local function SoundArgs(sound)
     local id = tonumber(sound)
@@ -63,6 +92,7 @@ local function Sync()
     wipe(registered)
     wipe(ns.alertProblems)
     local all = {}
+    for _, alert in ipairs(ns.P.alerts) do all[#all + 1] = alert end
     for _, alert in ipairs(ns.RaidAlerts and ns.RaidAlerts() or {}) do all[#all + 1] = alert end
     ns.raidRegistered, ns.groupAccepted, ns.groupRefused = 0, 0, 0
     for _, alert in ipairs(all) do
@@ -111,6 +141,19 @@ function ns.AlertReport()
     end
     if (ns.groupAccepted or 0) + (ns.groupRefused or 0) > 0 then
         lines[#lines + 1] = L["Group member sounds: %d accepted, %d refused by the game"]:format(ns.groupAccepted, ns.groupRefused)
+    end
+    for _, alert in ipairs(ns.P.alerts) do
+        local state
+        if not alert.spell then
+            state = L["no spell"]
+        elseif not alert.on then
+            state = L["off"]
+        elseif ns.alertProblems[alert] then
+            state = "|cffff6666" .. ns.alertProblems[alert] .. "|r"
+        else
+            state = ns.soundsWaiting and L["waiting"] or L["registered"]
+        end
+        lines[#lines + 1] = ("%s (%s): %s"):format(alert.name or L["New alert"], tostring(alert.spell or "-"), state)
     end
     return lines
 end

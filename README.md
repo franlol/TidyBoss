@@ -10,6 +10,8 @@ self-check.
 ## Features
 
 - Every known aura of Hyjal Summit and Barrow Deeps, from Warcraft Logs.
+- Your own spells too: a sound when any spell appears, stacks up or ends on
+  you, your group, target, focus or pet.
 - Per aura: on/off, unit (you, your group, target, focus, boss), only for your
   role, a sound when it appears, stacks up or ends (each its own sound),
   channel, repeat limit, and its icon.

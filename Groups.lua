@@ -112,7 +112,14 @@ local function NewGroup(p, key)
 end
 
 -- Called for every profile that is used (Core.lua)
+-- Only raid icon displays: groups of personal auras (TidyBuffs) are dropped
 function ns.CompleteGroups(p)
+    if type(p.groups) == "table" then
+        for i = #p.groups, 1, -1 do
+            if not p.groups[i].raidOnly then table.remove(p.groups, i) end
+        end
+        if #p.groups == 0 then p.groups = nil end
+    end
     if type(p.groups) ~= "table" then
         p.groups = {}
         for _, key in ipairs(STARTING) do p.groups[#p.groups + 1] = NewGroup(p, key) end

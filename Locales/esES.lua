@@ -95,6 +95,7 @@ ns.translations.esES = {
 
     -- Alerts
     ["Alerts"] = "Alertas",
+    ["Your spells"] = "Tus hechizos",
     ["New alert"] = "Nueva alerta",
     ["No alerts yet"] = "Aún no hay alertas",
     ["Error"] = "Error",
