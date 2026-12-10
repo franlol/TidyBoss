@@ -565,8 +565,8 @@ local function BuildRaids(container)
             ns.AddGroup("raidBuffs")
             ns.Print(L["Added: see Icons."])
         end },
-        { L["Add raid debuffs group"], function()
-            ns.AddGroup("raidDebuffs")
+        { L["Add boss debuffs group"], function()
+            ns.AddGroup("bossDebuffs")
             ns.Print(L["Added: see Icons."])
         end },
     }))

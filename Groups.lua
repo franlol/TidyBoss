@@ -91,13 +91,14 @@ ns.TEMPLATES = {
         g.size, g.perRow, g.max, g.grow = 40, 6, 6, "RIGHT"
         g.x, g.y = 0, 160
     end },
-    { key = "raidDebuffs", name = "Raid debuffs on you", set = function(g)
-        g.unit, g.kind, g.raidOnly = "player", "HARMFUL", true
+    -- the game keeps your debuffs secret, so not by spell: every boss debuff
+    { key = "bossDebuffs", name = "Boss debuffs on you", set = function(g)
+        g.unit, g.kind, g.raidOnly, g.boss = "player", "HARMFUL", false, "only"
         g.size, g.perRow, g.max, g.grow = 48, 6, 6, "RIGHT"
         g.x, g.y = 0, 220
     end },
 }
-local STARTING = { "raidBuffs", "raidDebuffs" }
+local STARTING = { "raidBuffs", "bossDebuffs" }
 
 local function NewGroup(p, key)
     local g = ns.Copy(GROUP_DEFAULTS)
@@ -117,7 +118,14 @@ end
 function ns.CompleteGroups(p)
     if type(p.groups) == "table" then
         for i = #p.groups, 1, -1 do
-            if not p.groups[i].raidOnly then table.remove(p.groups, i) end
+            local g = p.groups[i]
+            if g.raidOnly == nil then
+                -- personal groups belong to TidyBuffs
+                table.remove(p.groups, i)
+            elseif g.raidOnly and g.kind == "HARMFUL" and g.unit == "player" then
+                -- picked debuffs on you never show: every boss debuff instead
+                g.raidOnly, g.boss, g.name = false, "only", L["Boss debuffs on you"]
+            end
         end
         if #p.groups == 0 then p.groups = nil end
     end

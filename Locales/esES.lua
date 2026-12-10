@@ -126,8 +126,8 @@ ns.translations.esES = {
     -- Raids
     ["From your spec"] = "Según tu especialización",
     ["Your role"] = "Tu rol",
-    ["Add raid debuffs group"] = "Añadir grupo de debufos de banda",
-    ["Raid debuffs on you"] = "Debufos de banda sobre ti",
+    ["Add boss debuffs group"] = "Añadir grupo de debufos de jefe",
+    ["Boss debuffs on you"] = "Debufos de jefe sobre ti",
     ["changed"] = "cambiado",
     ["Boss buffs"] = "Bufos del jefe",
     ["Aura"] = "Aura",

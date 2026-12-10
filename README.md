@@ -16,7 +16,8 @@ self-check.
   role, a sound when it appears, stacks up or ends (each its own sound),
   channel, repeat limit, and its icon.
 - Presets per boss (picked, all, none), search, raid-wide defaults.
-- Icon displays for boss buffs and your raid debuffs, with a live preview while
+- Icon displays for boss buffs (picked ones) and boss debuffs on you (all of
+  them: the game hides which ones), with a live preview while
   the options are open. Every part can be styled: icon zoom and frame, timer,
   stacks, clock sweep, time bar, spell name, caster, dispel border; size,
   stacks, tooltip; move them on screen.
@@ -26,7 +27,7 @@ self-check.
 
 These come from the game, on purpose:
 
-- Your own debuffs show an icon only when the game never hides that spell;
+- Picked debuffs on you show an icon only when the game never hides that spell;
   the rest are sound only.
 - A group sound does not say who got the debuff.
 - Settings change out of combat; a change made in combat applies right after.
