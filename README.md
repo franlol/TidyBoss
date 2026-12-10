@@ -12,9 +12,9 @@ self-check.
 - Every known aura of Hyjal Summit and Barrow Deeps, from Warcraft Logs.
 - Your own spells too: a sound when any spell appears, stacks up or ends on
   you, your group, target, focus or pet.
-- Per aura: on/off, unit (you, your group, target, focus, boss), only for your
-  role, a sound when it appears, stacks up or ends (each its own sound),
-  channel, repeat limit.
+- Per aura: on/off, only for your role, channel, repeat limit. A debuff has
+  its own sounds on you and on someone else in your group; a boss buff on the
+  boss. Each side: a sound when it appears, stacks up or ends.
 - Presets per boss (picked, all, none), search, raid-wide defaults.
 - Icon displays: the boss's buffs (Boss 1-5, targeted or not) and the boss
   debuffs on you, with the

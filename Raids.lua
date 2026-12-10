@@ -2,7 +2,9 @@
 -- TidyAuras - Raid boss auras: settings for each spell in RaidData.lua
 --
 -- Each spell can play a sound when it appears, stacks up or ends (each with
--- its own sound), on its unit, for one role, at most once every few seconds.
+-- its own sound), for one role, at most once every few seconds. A debuff has
+-- two sides, each with its own sounds: on you, and on someone else in your
+-- group. A boss buff has one, on the unit picked for it.
 -- The game plays the sounds (see Alerts.lua). Icons by spell are not
 -- possible: the game does not let addons pick boss auras by spell.
 --
@@ -14,6 +16,7 @@ local _, ns = ...
 ns.defaults.raid = {
     on = true,
     sound = 567397,   -- the game's raid warning
+    soundOthers = 567397,
     channel = "Master",
     throttle = 1,
     role = "auto",
@@ -28,12 +31,25 @@ ns.ROLES = { "TANK", "HEALER", "DAMAGER" }
 -------------------------------------------------------------------------------
 local function Saved(spell) return ns.P.raid.spells[spell[1]] end
 
+-- The sides of a spell: "you" and "others" for a debuff, "unit" for a buff
+function ns.RaidSides(spell)
+    return spell[3] == "debuff" and { "you", "others" } or { "unit" }
+end
+
+-- The key of a side setting: the "others" side keeps its own copy
+function ns.RaidKey(side, key)
+    return side == "others" and "others_" .. key or key
+end
+
 function ns.RaidGet(spell, key)
     local s = Saved(spell)
     if s and s[key] ~= nil then return s[key] end
+    if key == "onYou" then return true end
+    if key == "onOthers" then return false end
+    key = key:gsub("^others_", "")
     if key == "on" then return spell.on == true end
     if key == "role" then return spell.role or "any" end
-    if key == "unit" then return spell[3] == "debuff" and "player" or "target" end
+    if key == "unit" then return "boss1" end
     if key == "throttle" or key == "channel" then return "default" end
     if key == "Added" then return true end
     if key == "ApplicationsIncreased" or key == "Removed" then return false end
@@ -108,20 +124,37 @@ function ns.RaidAlerts()
         done[spell[1]] = true
         local channel = ns.RaidGet(spell, "channel")
         local throttle = ns.RaidGet(spell, "throttle")
-        for _, when in ipairs(ns.TRIGGERS) do
-            if ns.RaidGet(spell, when) then
-                local sound = ns.RaidGet(spell, "sound" .. when)
-                out[#out + 1] = {
-                    on = true, spell = spell[1], name = spell[2], unit = ns.RaidGet(spell, "unit"), when = when,
-                    sound = sound == "default" and raid.sound or sound,
-                    channel = channel == "default" and raid.channel or channel,
-                    throttle = throttle == "default" and raid.throttle or throttle,
-                    raid = spell,
-                }
+        for _, side in ipairs(ns.RaidSides(spell)) do
+            if ns.RaidSideOn(spell, side) then
+                local unit = side == "you" and "player" or side == "others" and "others" or ns.RaidGet(spell, "unit")
+                for _, when in ipairs(ns.TRIGGERS) do
+                    if ns.RaidGet(spell, ns.RaidKey(side, when)) then
+                        out[#out + 1] = {
+                            on = true, spell = spell[1], name = spell[2], unit = unit, when = when,
+                            sound = ns.RaidSound(spell, side, when),
+                            channel = channel == "default" and raid.channel or channel,
+                            throttle = throttle == "default" and raid.throttle or throttle,
+                            raid = spell,
+                        }
+                    end
+                end
             end
         end
     end)
     return out
+end
+
+function ns.RaidSideOn(spell, side)
+    if side == "you" then return ns.RaidGet(spell, "onYou") end
+    if side == "others" then return ns.RaidGet(spell, "onOthers") end
+    return true
+end
+
+-- The sound a side plays for a trigger, the raid default when not set
+function ns.RaidSound(spell, side, when)
+    local sound = ns.RaidGet(spell, ns.RaidKey(side, "sound" .. when))
+    if sound ~= "default" then return sound end
+    return side == "others" and ns.P.raid.soundOthers or ns.P.raid.sound
 end
 
 -- Settings from the first version (one switch per spell)
@@ -133,6 +166,26 @@ function ns.MigrateRaids(p)
     end
     if p.raidOn == false then p.raid.on = false end
     p.raidSpells, p.raidOn, p.raidSound, p.raidChannel = nil, nil, nil, nil
+    -- one unit per debuff before: now a side on you and a side on others
+    local debuffs = {}
+    ns.EachRaidSpell(function(spell) if spell[3] == "debuff" then debuffs[spell[1]] = true end end)
+    for id, s in pairs(p.raid.spells) do
+        if debuffs[id] and s.unit then
+            if s.unit == "group" then
+                s.onOthers = true
+            elseif s.unit == "others" then
+                s.onYou, s.onOthers = false, true
+                local moved = {}
+                for k, v in pairs(s) do
+                    if k:find("^sound") or k == "Added" or k == "ApplicationsIncreased" or k == "Removed" then
+                        moved[k] = v
+                    end
+                end
+                for k, v in pairs(moved) do s["others_" .. k], s[k] = v, nil end
+            end
+            s.unit = nil
+        end
+    end
 end
 
 -- Role changes change which sounds apply

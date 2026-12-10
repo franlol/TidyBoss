@@ -195,6 +195,17 @@ ns.translations.esES = {
     ["Spell name"] = "Nombre del hechizo",
     ["Caster"] = "Lanzador",
 
+    ["Sound on others"] = "Sonido en otros",
+    ["Sound on you"] = "Sonido en ti",
+    ["On others"] = "En otros",
+    ["Test on you"] = "Probar en ti",
+    ["Test on others"] = "Probar en otros",
+    ["You + others"] = "Tú + otros",
+    ["Silent"] = "Silencio",
+    ["Play sounds"] = "Reproducir sonidos",
+    ["On someone else in your group"] = "En otro miembro de tu grupo",
+    ["On the boss"] = "En el jefe",
+
     -- General
     ["Text"] = "Texto",
     ["Font"] = "Fuente",

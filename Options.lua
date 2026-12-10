@@ -569,7 +569,10 @@ local function BuildRaids(container)
     local g, s = RaidField("on")
     card:Add(UI.Switch(card, L["Raid aura sounds"], g, s))
     g, s = RaidField("sound")
-    card:Add(UI.Dropdown(card, L["Sound"], SoundList, function() return ShownSound(ns.P.raid.sound) end, s,
+    card:Add(UI.Dropdown(card, L["Sound on you"], SoundList, function() return ShownSound(ns.P.raid.sound) end, s,
+        { enableIf = raidOn }))
+    g, s = RaidField("soundOthers")
+    card:Add(UI.Dropdown(card, L["Sound on others"], SoundList, function() return ShownSound(ns.P.raid.soundOthers) end, s,
         { enableIf = raidOn }))
     g, s = RaidField("channel")
     card:Add(UI.Dropdown(card, L["Channel"], Opts(ns.CHANNELS), g, s, { enableIf = raidOn }))
@@ -582,7 +585,8 @@ local function BuildRaids(container)
         return out
     end, g, s, { enableIf = raidOn }))
     card:Add(UI.Buttons(card, {
-        { L["Test"], function() ns.TestAlert({ sound = ns.P.raid.sound, channel = ns.P.raid.channel }) end, "accent" },
+        { L["Test on you"], function() ns.TestAlert({ sound = ns.P.raid.sound, channel = ns.P.raid.channel }) end, "accent" },
+        { L["Test on others"], function() ns.TestAlert({ sound = ns.P.raid.soundOthers, channel = ns.P.raid.channel }) end },
     }))
 
     -- Right, 2: the boss and its auras
@@ -609,7 +613,11 @@ local function BuildRaids(container)
         tag = function(spell)
             if ns.alertProblems[spell] then return L["Error"], { 1, 0.4, 0.4 } end
             if spell[3] == "buff" then return L["Boss buff"], { 0.55, 0.75, 1 } end
-            return L["On you"], { 1, 0.6, 0.4 }
+            local you, others = ns.RaidGet(spell, "onYou"), ns.RaidGet(spell, "onOthers")
+            if you and others then return L["You + others"], { 1, 0.78, 0.3 } end
+            if others then return L["On others"], { 0.6, 0.85, 0.5 } end
+            if you then return L["On you"], { 1, 0.6, 0.4 } end
+            return L["Silent"], { 0.5, 0.5, 0.5 }
         end,
         off = function(spell) return not ns.RaidGet(spell, "on") or not ns.P.raid.on end,
         checked = function(spell) return ns.RaidGet(spell, "on") end,
@@ -632,47 +640,61 @@ local function BuildRaids(container)
 
     g, s = SpellField("on")
     card:Add(UI.Switch(card, L["On"], g, s))
-    g, s = SpellField("unit")
-    card:Add(UI.Dropdown(card, L["Unit"], function()
-        if Spell() and Spell()[3] == "buff" then
-            return Opts({ { "target", "Target" }, { "focus", "Focus" }, { "boss1", "Boss 1" }, { "boss2", "Boss 2" } })
-        end
-        return Opts({ { "player", "You" }, { "group", "Your group" }, { "others", "Your group, not you" },
-            { "target", "Target" }, { "focus", "Focus" } })
-    end, g, s, { enableIf = on }))
-    card:Add(UI.Note(card, L["Plays for anyone in your group, without saying who."], { sub = true,
-        showIf = function() local u = Spell() and ns.RaidGet(Spell(), "unit") return u == "group" or u == "others" end }))
     g, s = SpellField("role")
     card:Add(UI.Dropdown(card, L["Only when you are"], function()
         local out = { { "any", L["Any role"] } }
         for _, r in ipairs(ns.ROLES) do out[#out + 1] = { r, L[ROLE_NAMES[r]] } end
         return out
     end, g, s, { enableIf = on }))
-    for _, when in ipairs(ns.TRIGGERS) do
-        local label = ({ Added = "When it appears", ApplicationsIncreased = "When it stacks up", Removed = "When it ends" })[when]
-        g, s = SpellField(when)
-        card:Add(UI.Switch(card, L[label], g, s, { enableIf = on }))
-        g, s = SpellField("sound" .. when)
-        card:Add(UI.Dropdown(card, L["Sound"], WithDefault(SoundList), function() return ShownSound(g()) end, s, {
-            sub = true, enableIf = function() return on() and Spell() and ns.RaidGet(Spell(), when) end }))
-    end
     g, s = SpellField("channel")
     card:Add(UI.Dropdown(card, L["Channel"], WithDefault(Opts(ns.CHANNELS)), g, s, { enableIf = on }))
     g, s = SpellField("throttle")
     card:Add(UI.Dropdown(card, L["Repeat"], WithDefault(THROTTLES), g, s, { enableIf = on }))
     card:Add(UI.Buttons(card, {
-        { L["Test"], function()
-            local sp = Spell()
-            local sound = ns.RaidGet(sp, "soundAdded")
-            local channel = ns.RaidGet(sp, "channel")
-            ns.TestAlert({ sound = sound == "default" and ns.P.raid.sound or sound,
-                channel = channel == "default" and ns.P.raid.channel or channel })
-        end, "accent" },
         { L["Reset"], function()
             ns.RaidReset(Spell())
             UI.RefreshAll()
         end },
     }))
+
+    -- Right, 4-6: the sides of the picked aura, each with its own sounds
+    local function IsKind(kind) return function() return Spell() and Spell()[3] == kind end end
+    local function SideCard(title, side, showIf, switchKey)
+        card = right:Add(1, UI.Card(right.content, L[title]))
+        card.showIf = function() return HasSpell() and showIf() end
+        local sideOn = function() return on() and ns.RaidSideOn(Spell(), side) end
+        if switchKey then
+            g, s = SpellField(switchKey)
+            card:Add(UI.Switch(card, L["Play sounds"], g, s, { enableIf = on }))
+            if side == "others" then
+                card:Add(UI.Note(card, L["Plays for anyone in your group, without saying who."], { sub = true }))
+            end
+        else
+            g, s = SpellField("unit")
+            card:Add(UI.Dropdown(card, L["Unit"], Opts({ { "boss1", "Boss 1" }, { "boss2", "Boss 2" }, { "boss3", "Boss 3" },
+                { "target", "Target" }, { "focus", "Focus" } }), g, s, { enableIf = on }))
+        end
+        for _, when in ipairs(ns.TRIGGERS) do
+            local label = ({ Added = "When it appears", ApplicationsIncreased = "When it stacks up", Removed = "When it ends" })[when]
+            g, s = SpellField(ns.RaidKey(side, when))
+            local trig = g
+            card:Add(UI.Switch(card, L[label], g, s, { enableIf = sideOn }))
+            g, s = SpellField(ns.RaidKey(side, "sound" .. when))
+            local sg = g
+            card:Add(UI.Dropdown(card, L["Sound"], WithDefault(SoundList), function() return ShownSound(sg()) end, s, {
+                sub = true, enableIf = function() return sideOn() and trig() end }))
+        end
+        card:Add(UI.Buttons(card, {
+            { L["Test"], function()
+                local channel = ns.RaidGet(Spell(), "channel")
+                ns.TestAlert({ sound = ns.RaidSound(Spell(), side, "Added"),
+                    channel = channel == "default" and ns.P.raid.channel or channel })
+            end, "accent" },
+        }))
+    end
+    SideCard("On you", "you", IsKind("debuff"), "onYou")
+    SideCard("On someone else in your group", "others", IsKind("debuff"), "onOthers")
+    SideCard("On the boss", "unit", IsKind("buff"))
 
     local refresh = UI.OnRefresh
     UI.OnRefresh = function()
