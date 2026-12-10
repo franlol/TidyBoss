@@ -197,4 +197,8 @@ function ns.Check()
     for _, line in ipairs(ns.AlertReport and ns.AlertReport() or {}) do
         print("  " .. line)
     end
+    print("  " .. L["Debuffs on you now:"])
+    for _, line in ipairs(ns.DebuffReport and ns.DebuffReport() or {}) do
+        print("    " .. line)
+    end
 end
