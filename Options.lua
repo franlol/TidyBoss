@@ -26,6 +26,11 @@ local function Done()
     UI.RefreshAll()
 end
 
+-- List rows by position, kept between refreshes: the list knows a row by
+-- its table (a remove asks twice on the same row)
+local ROWS = setmetatable({}, { __index = function(t, i) t[i] = { index = i } return t[i] end })
+local ALERT_ROWS = setmetatable({}, { __index = function(t, i) t[i] = { index = i } return t[i] end })
+
 local function Opts(list)
     local out = {}
     for i, o in ipairs(list) do out[i] = { o[1], L[o[2]] } end
@@ -110,7 +115,7 @@ local function BuildGroups(container)
         empty = L["No groups"],
         items = function()
             local out = {}
-            for i in ipairs(ns.P.groups) do out[#out + 1] = { index = i } end
+            for i in ipairs(ns.P.groups) do out[#out + 1] = ROWS[i] end
             return out
         end,
         label = function(item) return ns.P.groups[item.index].name end,
@@ -248,7 +253,7 @@ local function BuildAlerts(container)
         empty = L["No alerts yet"],
         items = function()
             local out = {}
-            for i in ipairs(ns.P.alerts) do out[#out + 1] = { index = i } end
+            for i in ipairs(ns.P.alerts) do out[#out + 1] = ALERT_ROWS[i] end
             return out
         end,
         label = function(item) return ns.P.alerts[item.index].name or L["New alert"] end,
