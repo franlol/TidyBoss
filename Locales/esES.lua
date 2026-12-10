@@ -26,7 +26,7 @@ ns.translations.esES = {
     ["Debuffs"] = "Debufos",
     ["Crowd control"] = "Control de masas",
     ["You can dispel"] = "Puedes disipar",
-    ["Target buffs"] = "Bufos del objetivo",
+    ["Boss buffs"] = "Bufos del jefe",
 
     -- Group
     ["Shown"] = "Visible",
@@ -137,6 +137,9 @@ ns.translations.esES = {
     ["Off"] = "Desactivado",
     ["Boss 1"] = "Jefe 1",
     ["Boss 2"] = "Jefe 2",
+    ["Boss 3"] = "Jefe 3",
+    ["Boss 4"] = "Jefe 4",
+    ["Boss 5"] = "Jefe 5",
     ["At most every %d s"] = "Como mucho cada %d s",
     ["Every time"] = "Siempre",
     ["On you"] = "Sobre ti",

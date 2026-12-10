@@ -40,7 +40,8 @@ end
 -------------------------------------------------------------------------------
 -- Groups
 -------------------------------------------------------------------------------
-local UNITS = { { "player", "You" }, { "target", "Target" }, { "focus", "Focus" }, { "pet", "Pet" } }
+local UNITS = { { "boss1", "Boss 1" }, { "boss2", "Boss 2" }, { "boss3", "Boss 3" }, { "boss4", "Boss 4" },
+    { "boss5", "Boss 5" }, { "player", "You" }, { "target", "Target" }, { "focus", "Focus" }, { "pet", "Pet" } }
 local UNIT_NAMES = {}
 for _, u in ipairs(UNITS) do UNIT_NAMES[u[1]] = u[2] end
 -- Sounds can also watch every group member

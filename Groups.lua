@@ -86,8 +86,9 @@ end
 -- Templates: the starting groups and the "add" menu
 -------------------------------------------------------------------------------
 ns.TEMPLATES = {
-    { key = "targetBuffs", name = "Target buffs", set = function(g)
-        g.unit, g.kind = "target", "HELPFUL"
+    -- the boss frames: shown while the boss is in the fight, targeted or not
+    { key = "bossBuffs", name = "Boss buffs", set = function(g)
+        g.unit, g.kind = "boss1", "HELPFUL"
         g.size, g.perRow, g.max, g.grow = 40, 6, 6, "RIGHT"
         g.x, g.y = 0, 160
     end },
@@ -97,7 +98,7 @@ ns.TEMPLATES = {
         g.x, g.y = 0, 220
     end },
 }
-local STARTING = { "targetBuffs", "bossDebuffs" }
+local STARTING = { "bossBuffs", "bossDebuffs" }
 
 local function NewGroup(p, key)
     local g = ns.Copy(GROUP_DEFAULTS)
@@ -124,12 +125,15 @@ function ns.CompleteGroups(p)
                 if g.raidOnly == nil then
                     table.remove(p.groups, i)
                 elseif g.kind == "HELPFUL" then
-                    g.display, g.name = "targetBuffs", L["Target buffs"]
+                    g.display = "bossBuffs"
                 else
                     g.display, g.boss, g.name = "bossDebuffs", "only", L["Boss debuffs on you"]
                 end
             end
             g.raidOnly = nil
+            if g.display == "targetBuffs" or (g.display == "bossBuffs" and g.unit == "target") then
+                g.display, g.unit, g.name = "bossBuffs", "boss1", L["Boss buffs"]
+            end
         end
         if #p.groups == 0 then p.groups = nil end
     end
@@ -372,7 +376,9 @@ local UNIT_EVENTS = { PLAYER_TARGET_CHANGED = "target", PLAYER_FOCUS_CHANGED = "
 local function OnUnitChanged(_, event)
     local unit = UNIT_EVENTS[event]
     for _, c in pairs(containers) do
-        if c.g and c.g.on and c.g.unit == unit and not c.failed then
+        local u = c.g and c.g.unit
+        if c.g and c.g.on and not c.failed
+            and (u == unit or (event == "INSTANCE_ENCOUNTER_ENGAGE_UNIT" and u and u:find("^boss"))) then
             pcall(c.container.UpdateAllAuras, c.container)
         end
     end
@@ -393,6 +399,7 @@ local function Start()
     local ev = CreateFrame("Frame")
     ev:RegisterEvent("PLAYER_TARGET_CHANGED")
     ev:RegisterEvent("PLAYER_FOCUS_CHANGED")
+    ev:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
     ev:RegisterUnitEvent("UNIT_PET", "player")
     ev:SetScript("OnEvent", OnUnitChanged)
 end
@@ -416,7 +423,7 @@ function ns.GroupReport()
         else
             state = L["working (%d icons made)"]:format(#c.buttons)
         end
-        lines[#lines + 1] = ("%s (%s): %s"):format(g.name, (ns.FilterString(g):gsub("|", "||")), state)
+        lines[#lines + 1] = ("%s (%s, %s): %s"):format(g.name, g.unit, (ns.FilterString(g):gsub("|", "||")), state)
     end
     return lines
 end
