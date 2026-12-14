@@ -131,7 +131,7 @@ function ns.RaidAlerts()
                 for _, when in ipairs(ns.TRIGGERS) do
                     if ns.RaidGet(spell, ns.RaidKey(side, when)) then
                         out[#out + 1] = {
-                            on = true, spell = spell[1], name = spell[2], unit = unit, when = when,
+                            spell = spell[1], name = spell[2], unit = unit, when = when,
                             sound = ns.RaidSound(spell, side, when),
                             channel = channel == "default" and raid.channel or channel,
                             throttle = throttle == "default" and raid.throttle or throttle,
@@ -167,6 +167,7 @@ function ns.MigrateRaids(p)
     end
     if p.raidOn == false then p.raid.on = false end
     p.raidSpells, p.raidOn, p.raidSound, p.raidChannel = nil, nil, nil, nil
+    p.alerts = nil
     -- one unit per debuff before: now a side on you and a side on others
     local debuffs = {}
     ns.EachRaidSpell(function(spell) if spell[3] == "debuff" then debuffs[spell[1]] = true end end)

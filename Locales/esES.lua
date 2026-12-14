@@ -90,21 +90,9 @@ ns.translations.esES = {
     ["Order applied"] = "Orden de aplicación",
     ["Reverse"] = "Invertir",
 
-    -- Alerts
-    ["Alerts"] = "Alertas",
-    ["Your spells"] = "Tus hechizos",
-    ["New alert"] = "Nueva alerta",
-    ["No alerts yet"] = "Aún no hay alertas",
+    -- Sounds
     ["Error"] = "Error",
-    ["The game plays these sounds itself, so they work in combat, also for debuffs the game hides from addons."] = "El juego reproduce estos sonidos por sí mismo, así que funcionan en combate, también con los debufos que oculta a los addons.",
     ["On"] = "Activada",
-    ["Spell (name or ID)"] = "Hechizo (nombre o ID)",
-    ["Spell not found: %s"] = "Hechizo no encontrado: %s",
-    ["Spell ID: %d"] = "ID del hechizo: %d",
-    ["When"] = "Cuándo",
-    ["Appears"] = "Aparece",
-    ["Stacks up"] = "Suma cargas",
-    ["Ends"] = "Termina",
     ["Sound"] = "Sonido",
     ["Raid warning"] = "Aviso de banda",
     ["Channel"] = "Canal",
@@ -116,9 +104,6 @@ ns.translations.esES = {
     ["Test"] = "Probar",
     ["The game refused this sound."] = "El juego rechazó este sonido.",
     ["Sounds wait until auras are no longer secret."] = "Los sonidos esperan a que las auras dejen de ser secretas.",
-    ["no spell"] = "sin hechizo",
-    ["waiting"] = "en espera",
-    ["registered"] = "registrada",
 
     -- Raids
     ["From your spec"] = "Según tu especialización",
@@ -156,8 +141,6 @@ ns.translations.esES = {
     ["When it appears"] = "Al aparecer",
     ["When it stacks up"] = "Al sumar cargas",
     ["When it ends"] = "Al terminar",
-    ["Your group"] = "Tu grupo",
-    ["Your group, not you"] = "Tu grupo, sin ti",
     ["Plays for anyone in your group, without saying who."] = "Suena por cualquiera de tu grupo, sin decir quién.",
     ["Group member sounds: %d accepted, %d refused by the game"] = "Sonidos de miembros del grupo: %d aceptados, %d rechazados por el juego",
     ["Raids"] = "Bandas",

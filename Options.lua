@@ -29,7 +29,6 @@ end
 -- List rows by position, kept between refreshes: the list knows a row by
 -- its table (a remove asks twice on the same row)
 local ROWS = setmetatable({}, { __index = function(t, i) t[i] = { index = i } return t[i] end })
-local ALERT_ROWS = setmetatable({}, { __index = function(t, i) t[i] = { index = i } return t[i] end })
 
 local function Opts(list)
     local out = {}
@@ -44,10 +43,6 @@ local UNITS = { { "boss1", "Boss 1" }, { "boss2", "Boss 2" }, { "boss3", "Boss 3
     { "boss5", "Boss 5" }, { "player", "You" }, { "target", "Target" }, { "focus", "Focus" }, { "pet", "Pet" } }
 local UNIT_NAMES = {}
 for _, u in ipairs(UNITS) do UNIT_NAMES[u[1]] = u[2] end
--- Sounds can also watch every group member
-local ALERT_UNITS = { { "player", "You" }, { "group", "Your group" }, { "others", "Your group, not you" },
-    { "target", "Target" }, { "focus", "Focus" }, { "pet", "Pet" } }
-UNIT_NAMES.group, UNIT_NAMES.others = "Your group", "Your group, not you"
 
 local function Sel()
     local groups = ns.P.groups
@@ -296,130 +291,12 @@ local function BuildGroups(container)
 end
 
 -------------------------------------------------------------------------------
--- Alerts: a sound when one spell appears, stacks up or ends
+-- Sounds to pick: the game's raid warning, then the shared sound list
 -------------------------------------------------------------------------------
-local spellStatus = ""
-
-local function SelAlert()
-    local alerts = ns.P.alerts
-    if not alerts[ns.selAlert or 0] then ns.selAlert = #alerts > 0 and 1 or nil end
-    return alerts[ns.selAlert or 0]
-end
-local function HasAlert() return SelAlert() ~= nil end
-local NO_ALERT = {}
-local function A() return SelAlert() or NO_ALERT end
-
-local function AlertField(key)
-    return function() return A()[key] end,
-        function(v)
-            A()[key] = v
-            ns.ApplyAll()
-        end
-end
-
 local function SoundList()
     local out = { { ns.RAID_WARNING, L["Raid warning"] } }
     for _, o in ipairs(UI.MediaList("sound")) do out[#out + 1] = o end
     return out
-end
-
-local function BuildAlerts(container)
-    local left, right = UI.Split(container, 240)
-
-    local card = left:Add(1, UI.Card(left.content, L["Alerts"]))
-    card:AddHeaderButton("plus", function()
-        ns.selAlert = ns.NewAlert()
-        spellStatus = ""
-        UI.RefreshAll()
-    end, { tip = L["New alert"] })
-    card:Add(UI.List(card, {
-        rows = 14,
-        lead = "icon",
-        empty = L["No alerts yet"],
-        items = function()
-            local out = {}
-            for i in ipairs(ns.P.alerts) do out[#out + 1] = ALERT_ROWS[i] end
-            return out
-        end,
-        label = function(item) return ns.P.alerts[item.index].name or L["New alert"] end,
-        icon = function(item) return ns.SpellIcon(ns.P.alerts[item.index]) end,
-        secondary = function(item) return L[UNIT_NAMES[ns.P.alerts[item.index].unit]] end,
-        tag = function(item)
-            if ns.alertProblems[ns.P.alerts[item.index]] then return L["Error"], { 1, 0.4, 0.4 } end
-        end,
-        off = function(item) return not ns.P.alerts[item.index].on end,
-        checked = function(item) return ns.P.alerts[item.index].on end,
-        onCheck = function(item, v)
-            ns.P.alerts[item.index].on = v
-            Done()
-        end,
-        selected = function(item) return item.index == ns.selAlert end,
-        onSelect = function(i)
-            ns.selAlert = i
-            spellStatus = ""
-            UI.RefreshAll()
-        end,
-        onRemove = function(i)
-            ns.RemoveAlert(i)
-            if ns.selAlert and ns.selAlert >= i then ns.selAlert = math.max(1, ns.selAlert - 1) end
-            UI.RefreshAll()
-        end,
-    }))
-    card:Add(UI.Note(card, L["The game plays these sounds itself, so they work in combat, also for debuffs the game hides from addons."]))
-
-    card = right:Add(1, UI.Card(right.content, ""))
-    card.showIf = HasAlert
-    local titled = card
-    local g, s = AlertField("on")
-    card:Add(UI.Switch(card, L["On"], g, s))
-    card:Add(UI.Input(card, L["Spell (name or ID)"], function() return A().name or "" end, function(v)
-        local id, name = ns.ResolveSpell(v)
-        if id then
-            A().spell, A().name = id, name
-            spellStatus = ""
-            ns.ApplyAll()
-        elseif v and strtrim(v) ~= "" then
-            spellStatus = L["Spell not found: %s"]:format(strtrim(v))
-        end
-        UI.RefreshAll()
-    end, { saveOnBlur = true }))
-    local status = UI.Note(card, "", { sub = true, showIf = function()
-        return spellStatus ~= "" or ns.alertProblems[A()] ~= nil or A().spell ~= nil
-    end })
-    card:Add(status)
-    g, s = AlertField("unit")
-    card:Add(UI.Dropdown(card, L["Unit"], Opts(ALERT_UNITS), g, s))
-    g, s = AlertField("when")
-    card:Add(UI.Segmented(card, L["When"],
-        Opts({ { "Added", "Appears" }, { "ApplicationsIncreased", "Stacks up" }, { "Removed", "Ends" } }), g, s))
-    g, s = AlertField("sound")
-    card:Add(UI.Dropdown(card, L["Sound"], SoundList, function()
-        local v = A().sound
-        return type(v) == "string" and UI.ResolveMedia(v) or v
-    end, s))
-    g, s = AlertField("channel")
-    card:Add(UI.Dropdown(card, L["Channel"], Opts(ns.CHANNELS), g, s))
-    card:Add(UI.Buttons(card, { { L["Test"], function() ns.TestAlert(A()) end, "accent" } }))
-
-    local refresh = UI.OnRefresh
-    UI.OnRefresh = function()
-        if refresh then refresh() end
-        local a = SelAlert()
-        if not a then return end
-        titled.title:SetText(a.name or L["New alert"])
-        local text
-        if spellStatus ~= "" then
-            text = "|cffff7359" .. spellStatus .. "|r"
-        elseif ns.alertProblems[a] then
-            text = "|cffff7359" .. ns.alertProblems[a] .. "|r"
-        elseif a.spell then
-            text = L["Spell ID: %d"]:format(a.spell)
-        end
-        status:SetText(text or "")
-    end
-
-    left:Layout()
-    right:Layout()
 end
 
 -------------------------------------------------------------------------------
@@ -824,7 +701,6 @@ local function Build()
         for _, m in pairs(movers) do m:Hide() end
     end)
     win:AddNav("raids", L["Raids"], BuildRaids)
-    win:AddNav("alerts", L["Your spells"], BuildAlerts)
     win:AddNav("groups", L["Icons"], BuildGroups)
     win:AddNav("general", L["General"], BuildGeneral)
     win:AddNav("profile", L["Profile"], BuildProfile)
