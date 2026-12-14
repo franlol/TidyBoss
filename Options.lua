@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Options window (LibFlatyUI-1.0)
+-- TidyBoss - Options window (LibFlatyUI-1.0)
 --
 --   Groups  : the list of groups and the picked one (what it shows, filters,
 --             layout, icons, order, place)
@@ -812,7 +812,7 @@ ns.OnPending = ShowPending
 
 local function Build()
     UI.OnRefresh = nil
-    win = UI.Window({ name = "TidyAurasOptions", title = "TidyAuras", version = ns.version,
+    win = UI.Window({ name = "TidyBossOptions", title = "TidyBoss", version = ns.version,
         width = 900, height = 620, navWidth = 120 })
     local window = win
     UI.OnRefresh = function()

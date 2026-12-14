@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Raid boss auras: settings for each spell in RaidData.lua
+-- TidyBoss - Raid boss auras: settings for each spell in RaidData.lua
 --
 -- Each spell can play a sound when it appears, stacks up or ends (each with
 -- its own sound), for one role, at most once every few seconds. A debuff has

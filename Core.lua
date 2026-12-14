@@ -1,7 +1,7 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Settings, profiles, modules, slash command
+-- TidyBoss - Settings, profiles, modules, slash command
 --
--- TidyAurasDB = {
+-- TidyBossDB = {
 --     language  = "enUS" | "esES",
 --     profiles  = { [name] = settings },
 --     profileOf = { [character] = name },
@@ -18,7 +18,7 @@ ns.version = C_AddOns.GetAddOnMetadata(ADDON, "Version") or ""
 if ns.version:find("^@") then ns.version = "dev" end
 
 ns.ACCENT = { 1, 0.78, 0.3 }
-ns.CHAT = "|cffffc74dTidyAuras|r: "
+ns.CHAT = "|cffffc74dTidyBoss|r: "
 ns.UI = LibStub("LibFlatyUI-1.0"):New({ accent = ns.ACCENT })
 
 function ns.Print(msg)
@@ -153,8 +153,8 @@ ev:SetScript("OnEvent", function(self, event, name)
     if event == "ADDON_LOADED" then
         if name ~= ADDON then return end
         self:UnregisterEvent("ADDON_LOADED")
-        TidyAurasDB = TidyAurasDB or {}
-        ns.db = TidyAurasDB
+        TidyBossDB = TidyBossDB or {}
+        ns.db = TidyBossDB
         ns.db.profiles = ns.db.profiles or {}
         ns.db.profileOf = ns.db.profileOf or {}
         ns.db.icon = ns.db.icon or {}
@@ -173,17 +173,17 @@ ev:SetScript("OnEvent", function(self, event, name)
 end)
 
 -------------------------------------------------------------------------------
--- /tidyauras or /tauras: the options. "check": a plain-words self-check.
+-- /tidyboss or /tboss: the options. "check": a plain-words self-check.
 -------------------------------------------------------------------------------
-SLASH_TIDYAURAS1 = "/tidyauras"
-SLASH_TIDYAURAS2 = "/tauras"
-SlashCmdList.TIDYAURAS = function(msg)
+SLASH_TIDYBOSS1 = "/tidyboss"
+SLASH_TIDYBOSS2 = "/tboss"
+SlashCmdList.TIDYBOSS = function(msg)
     msg = strtrim(msg or ""):lower()
     if msg == "check" then return ns.Check() end
     ns.ToggleOptions()
 end
 
-function TidyAuras_OnCompartmentClick()
+function TidyBoss_OnCompartmentClick()
     ns.ToggleOptions()
 end
 

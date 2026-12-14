@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Minimap button (LibDBIcon)
+-- TidyBoss - Minimap button (LibDBIcon)
 -------------------------------------------------------------------------------
 
 local ADDON, ns = ...
@@ -14,11 +14,11 @@ local function Start()
     if not (DBIcon and LDB) then return end
     local obj = LDB:NewDataObject(ADDON, {
         type = "launcher",
-        text = "TidyAuras",
+        text = "TidyBoss",
         icon = ICON,
         OnClick = function() ns.ToggleOptions() end,
         OnTooltipShow = function(tip)
-            tip:AddLine("|cffffc74dTidyAuras|r")
+            tip:AddLine("|cffffc74dTidyBoss|r")
             tip:AddLine(L["Profile"] .. ": |cffffffff" .. (ns.profileName or "") .. "|r")
             tip:AddLine(" ")
             tip:AddDoubleLine(L["Click"], L["Open the options"], 0.7, 0.7, 0.7, 1, 1, 1)

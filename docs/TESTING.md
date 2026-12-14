@@ -1,8 +1,8 @@
 # Testing in game
 
-`/tauras check` shows the state of every part in plain words.
+`/tboss check` shows the state of every part in plain words.
 
-- [ ] After login, no red message in chat; `/tauras check` shows raid sounds registered.
+- [ ] After login, no red message in chat; `/tboss check` shows raid sounds registered.
 - [ ] Raids page: search finds bosses, spells and IDs; raids fold.
 - [ ] Picked / All / None presets change the boss list.
 - [ ] A debuff alert plays when it lands on you; stacks/ends sounds too.

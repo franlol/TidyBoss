@@ -1,4 +1,4 @@
-package-as: TidyAuras
+package-as: TidyBoss
 
 externals:
   Libs/LibStub: https://repos.curseforge.com/wow/libstub/trunk

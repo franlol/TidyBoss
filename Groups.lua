@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Icon displays: one native aura container each, showing only
+-- TidyBoss - Icon displays: one native aura container each, showing only
 -- the raid auras picked to show their icon
 --
 -- The game draws every icon: which auras pass, their icon, time, stacks and
@@ -117,7 +117,7 @@ local function NewGroup(p, key)
 end
 
 -- Called for every profile that is used (Core.lua)
--- Only TidyAuras displays (they know their template); groups of personal
+-- Only TidyBoss displays (they know their template); groups of personal
 -- auras belong to TidyBuffs and are dropped
 function ns.CompleteGroups(p)
     if type(p.groups) == "table" then

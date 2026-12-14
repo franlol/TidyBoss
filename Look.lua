@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Look of one icon: its parts, their place and style
+-- TidyBoss - Look of one icon: its parts, their place and style
 --
 -- The same parts are built on the game's icons (which the game fills in) and
 -- on the preview icons (filled with samples), so the preview is the real look.

@@ -1,10 +1,10 @@
-# TidyAuras
+# TidyBoss
 
 Raid boss auras for WoW Forever: a sound when a boss aura lands on you or
 your group, and icon displays for the boss's buffs and the debuffs on you.
 The game plays the sounds and draws the icons, so both work in combat.
 
-Type `/tidyauras` or `/tauras` to open the options. `/tauras check` prints a
+Type `/tidyboss` or `/tboss` to open the options. `/tboss check` prints a
 self-check.
 
 ## Features

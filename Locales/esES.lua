@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Spanish (esES / esMX). Key: English text · value: Spanish text
+-- TidyBoss - Spanish (esES / esMX). Key: English text · value: Spanish text
 -------------------------------------------------------------------------------
 
 local _, ns = ...

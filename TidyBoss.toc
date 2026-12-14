@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: TidyBoss
+## Notes: Raid boss auras: a sound when one lands on you or your group, and icons for the boss buffs and your debuffs. The game plays and draws them, so they work in combat.
+## Notes-esES: Auras de los jefes de banda: un sonido cuando una te cae a ti o a tu grupo, e iconos de los bufos del jefe y tus debufos. Los pone el juego, así que funcionan en combate.
+## Notes-esMX: Auras de los jefes de banda: un sonido cuando una te cae a ti o a tu grupo, e iconos de los bufos del jefe y tus debufos. Los pone el juego, así que funcionan en combate.
+## Author: franlol
+## X-License: MIT
+## Version: @project-version@
+## IconTexture: Interface\Icons\Spell_Holy_WordFortitude
+## SavedVariables: TidyBossDB
+## AddonCompartmentFunc: TidyBoss_OnCompartmentClick
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+Libs\LibFlatyUI-1.0\LibFlatyUI-1.0.lua
+
+Locales\Locale.lua
+Locales\esES.lua
+Core.lua
+Look.lua
+Groups.lua
+Alerts.lua
+RaidData.lua
+Raids.lua
+Icon.lua
+Options.lua

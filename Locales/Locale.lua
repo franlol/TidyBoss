@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Translations
+-- TidyBoss - Translations
 -- Keys are the English texts. L["Text"] is that text in the active language,
 -- or the key itself (English) when there is no translation.
 -------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------
--- TidyAuras - Sounds: registered with the game, which plays them
+-- TidyBoss - Sounds: registered with the game, which plays them
 --
 -- C_UnitAuras.AddAuraSound matches the exact spell on the unit, so it works
 -- in combat even for debuffs the game hides from addons. Sounds are
