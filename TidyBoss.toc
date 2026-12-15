@@ -5,6 +5,7 @@
 ## Notes-esMX: Auras de los jefes de banda: un sonido cuando una te cae a ti o a tu grupo, e iconos de los bufos del jefe y tus debufos. Los pone el juego, así que funcionan en combate.
 ## Author: franlol
 ## X-License: MIT
+## X-Curse-Project-ID: 1876029
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_Bone_OrcSkull_01
 ## SavedVariables: TidyBossDB
