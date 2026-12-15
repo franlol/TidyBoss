@@ -171,11 +171,27 @@ local function BuildButton(c, button)
     if not ok then c.problem = c.problem or tostring(err) end
 end
 
+-- While unlocked a display is dragged by its box; it keeps the centre offset
+local function StopDrag(c)
+    c.holder:StopMovingOrSizing()
+    local x, y = c.holder:GetCenter()
+    local px, py = UIParent:GetCenter()
+    c.d.x, c.d.y = math.floor(x - px + 0.5), math.floor(y - py + 0.5)
+    ns.PlaceDisplay(c.d)
+    ns.UI.RefreshAll()
+end
+
 local function CreateContainer(d)
     local c = { buttons = {}, preview = {}, d = d }
     c.holder = CreateFrame("Frame", nil, UIParent)
     c.holder:SetFrameStrata("LOW")
-    -- box and name shown while the options are open, so empty displays can be found
+    c.holder:SetMovable(true)
+    c.holder:SetClampedToScreen(true)
+    c.holder:RegisterForDrag("LeftButton")
+    c.holder:SetScript("OnDragStart", c.holder.StartMoving)
+    c.holder:SetScript("OnDragStop", function() StopDrag(c) end)
+    -- box and name shown while the options are open or the displays are
+    -- unlocked, so empty displays can be found
     c.box = c.holder:CreateTexture(nil, "BACKGROUND")
     c.box:SetAllPoints()
     c.box:SetColorTexture(ns.ACCENT[1], ns.ACCENT[2], ns.ACCENT[3], 0.12)
@@ -225,17 +241,21 @@ local function Configure(c, d)
 end
 
 -------------------------------------------------------------------------------
--- Preview: while the options are open, each box shows its name and sample
--- icons, laid out as the game lays out its icons
+-- Preview: while the options are open or the displays are unlocked, each
+-- box shows its name and sample icons, laid out as the game lays out its
+-- icons. Unlocked boxes can be dragged.
 -------------------------------------------------------------------------------
 local PREVIEW_MAX = 20
-local showBoxes = false
+local showBoxes = false   -- options open
+local unlocked = false
 
 local function Preview(c)
     local d = c.d
-    local count = (showBoxes and d.on) and math.min(d.max, PREVIEW_MAX) or 0
-    c.box:SetShown(showBoxes)
-    c.label:SetShown(showBoxes)
+    local shown = showBoxes or unlocked
+    local count = (shown and d.on) and math.min(d.max, PREVIEW_MAX) or 0
+    c.box:SetShown(shown)
+    c.label:SetShown(shown)
+    c.holder:EnableMouse(unlocked)
     local w, h = ns.ElementSize(d)
     local corner = Corner(d)
     local sx = d.grow == "LEFT" and -1 or 1
@@ -266,7 +286,17 @@ function ns.ShowBoxes(on)
     for _, c in pairs(containers) do Preview(c) end
 end
 
--- Live move from the options' mover (only the box: no game call needed)
+function ns.IsUnlocked() return unlocked end
+
+-- Unlocked: every display shows sample icons and can be dragged, also with
+-- the options closed
+function ns.ToggleUnlock()
+    unlocked = not unlocked
+    for _, c in pairs(containers) do Preview(c) end
+    ns.UI.RefreshAll()
+end
+
+-- A new place, live (only the box: no game call needed)
 function ns.PlaceDisplay(d)
     local c = containers[d.id]
     if not c then return end

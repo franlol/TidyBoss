@@ -4,7 +4,9 @@ Raid boss auras for WoW Forever: a sound when a boss aura lands on you or
 your group, and icon displays for the boss's buffs and the debuffs on you.
 The game plays the sounds and draws the icons, so both work in combat.
 
-Type `/tidyboss` or `/tboss` to open the options. `/tboss check` prints a
+Type `/tidyboss` or `/tboss` to open the options. `/tboss unlock` (or the
+Unlock button, or a right-click on the minimap button) shows sample icons in
+every display so you can drag them; again to lock. `/tboss check` prints a
 self-check.
 
 ## Features

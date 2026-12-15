@@ -173,12 +173,14 @@ end)
 
 -------------------------------------------------------------------------------
 -- /tidyboss or /tboss: the options. "check": a plain-words self-check.
+-- "unlock": drag the icon displays (again to lock them).
 -------------------------------------------------------------------------------
 SLASH_TIDYBOSS1 = "/tidyboss"
 SLASH_TIDYBOSS2 = "/tboss"
 SlashCmdList.TIDYBOSS = function(msg)
     msg = strtrim(msg or ""):lower()
     if msg == "check" then return ns.Check() end
+    if msg == "unlock" then return ns.ToggleUnlock() end
     ns.ToggleOptions()
 end
 

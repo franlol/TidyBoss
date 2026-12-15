@@ -13,12 +13,16 @@ local function Start()
         type = "launcher",
         text = ADDON,
         icon = "Interface\\Icons\\INV_Misc_Bone_OrcSkull_01",   -- as in the TOC
-        OnClick = function() ns.ToggleOptions() end,
+        OnClick = function(_, button)
+            if button == "RightButton" then ns.ToggleUnlock() else ns.ToggleOptions() end
+        end,
         OnTooltipShow = function(tip)
             tip:AddLine("|cffffc74d" .. ADDON .. "|r")
             tip:AddLine(L["Profile"] .. ": |cffffffff" .. ns.profileName .. "|r")
             tip:AddLine(" ")
             tip:AddDoubleLine(L["Click"], L["Open the options"], 0.7, 0.7, 0.7, 1, 1, 1)
+            tip:AddDoubleLine(L["Right-click"], ns.IsUnlocked() and L["Lock the icons"] or L["Unlock the icons"],
+                0.7, 0.7, 0.7, 1, 1, 1)
         end,
     })
     DBIcon:Register(ADDON, obj, ns.db.icon)

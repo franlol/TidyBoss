@@ -204,6 +204,12 @@ ns.translations.esES = {
     -- Minimap button
     ["Click"] = "Clic",
     ["Open the options"] = "Abrir las opciones",
+    ["Right-click"] = "Clic derecho",
+    ["Unlock the icons"] = "Desbloquear los iconos",
+    ["Lock the icons"] = "Bloquear los iconos",
+    ["Unlock"] = "Desbloquear",
+    ["Horizontal position"] = "Posición horizontal",
+    ["Vertical position"] = "Posición vertical",
 
     -- Self-check and warnings
     ["Self-check"] = "Autodiagnóstico",

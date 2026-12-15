@@ -68,28 +68,10 @@ local function Seconds(v)
     return ("%d min"):format(v / 60)
 end
 
--- One mover per display (keyed by its table: profiles reuse ids), sized
--- to its box when shown
-local movers = {}
-local function MoveDisplay()
-    local d = Sel()
-    if not d then return end
-    for _, m in pairs(movers) do m:Hide() end
-    local mover = movers[d]
-    if not mover then
-        mover = UI.Mover({
-            label = d.name, point = "CENTER",
-            get = function() return d.x, d.y end,
-            set = function(x, y)
-                d.x, d.y = x, y
-                ns.PlaceDisplay(d)
-            end,
-            onDone = function() UI.RefreshAll() end,
-        })
-        movers[d] = mover
-    end
-    mover:SetSize(ns.BoxSize(d))
-    mover:Show()
+-- Position sliders reach the edges of the screen
+local function Position(axis)
+    local half = math.floor((axis == "x" and UIParent:GetWidth() or UIParent:GetHeight()) / 2)
+    return -half, half
 end
 
 local function BuildDisplays(container)
@@ -147,7 +129,15 @@ local function BuildDisplays(container)
     end, { saveOnBlur = true }))
     g, s = Field("unit")
     card:Add(UI.Dropdown(card, L["Boss"], Opts(ns.BOSS_UNITS), g, s, { showIf = IsKind("bossBuffs") }))
-    card:Add(UI.Buttons(card, { { L["Move"], MoveDisplay, "accent" } }))
+    for _, axis in ipairs({ "x", "y" }) do
+        local lo, hi = Position(axis)
+        card:Add(UI.Slider(card, L[axis == "x" and "Horizontal position" or "Vertical position"], lo, hi, 1,
+            function() return D()[axis] end,
+            function(v)
+                D()[axis] = v
+                ns.PlaceDisplay(D())
+            end, { format = UI.px }))
+    end
 
     -- filters: the game's own, so they work in combat
     card = right:Add(1, UI.Card(right.content, L["Filters"]))
@@ -680,10 +670,8 @@ local function Build()
         window:SetSubtitle(L["Profile: %s"]:format(ns.profileName or ""))
     end
     win:HookScript("OnShow", function() ns.ShowBoxes(true) end)
-    win:HookScript("OnHide", function()
-        ns.ShowBoxes(false)
-        for _, m in pairs(movers) do m:Hide() end
-    end)
+    win:HookScript("OnHide", function() ns.ShowBoxes(false) end)
+    win:AddHeaderButton(L["Unlock"], ns.ToggleUnlock, ns.IsUnlocked)
     win:AddNav("raids", L["Raids"], BuildRaids)
     win:AddNav("icons", L["Icons"], BuildDisplays)
     win:AddNav("general", L["General"], BuildGeneral)

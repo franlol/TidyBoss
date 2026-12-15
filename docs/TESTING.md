@@ -10,6 +10,7 @@
 - [ ] Repeat limit stops spam (e.g. 3 s).
 - [ ] "On someone else in your group": a debuff on a teammate plays; check shows members accepted/refused.
 - [ ] Icons: boss buffs show during a boss fight without targeting it; debuffs on you show in combat; the preview matches.
-- [ ] Icons: a second display (e.g. Boss 2 buffs) can be added, moved and removed.
+- [ ] Icons: a second display (e.g. Boss 2 buffs) can be added and removed.
+- [ ] Unlock (header button, `/tboss unlock`, minimap right-click): sample icons on every shown display, boxes drag, the position sliders follow; it stays after closing the options; again locks.
 - [ ] Reset brings a spell back to its defaults.
 - [ ] Profiles and language switch.
