@@ -11,4 +11,5 @@ externals:
 
 ignore:
   - README.md
+  - docs
   - Libs/LibDataBroker-1.1/README.textile

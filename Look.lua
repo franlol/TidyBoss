@@ -33,16 +33,16 @@ ns.TEXT_POINTS = {
 }
 
 -- Room one icon takes in the layout: the icon, its bar and its name
-function ns.ElementSize(g)
-    local w, h = g.size, g.size
-    if g.bar then h = h + g.barHeight + 1 end
-    if g.spellName then w = w + 4 + g.nameWidth end
+function ns.ElementSize(d)
+    local w, h = d.size, d.size
+    if d.bar then h = h + d.barHeight + 1 end
+    if d.spellName then w = w + 4 + d.nameWidth end
     return w, h
 end
 
-local function AutoSize(g, size)
+local function AutoSize(d, size)
     if size and size > 0 then return size end
-    return math.max(8, math.floor(g.size * 0.32 + 0.5))
+    return math.max(8, math.floor(d.size * 0.32 + 0.5))
 end
 
 local function SetFont(fs, size)
@@ -105,16 +105,16 @@ local function PlaceText(fs, icon, point, x, y)
     end
 end
 
--- Place and style of every part, from the group's settings
-function ns.StyleParts(g, p, frame)
-    local w, h = ns.ElementSize(g)
+-- Place and style of every part, from the display's settings
+function ns.StyleParts(d, p, frame)
+    local w, h = ns.ElementSize(d)
     frame:SetSize(w, h)
-    local s, b = g.size, g.borderSize
+    local s, b = d.size, d.borderSize
 
     -- the icon square sits on the side away from the bar
     p.bg:ClearAllPoints()
     p.bg:SetSize(s, s)
-    if g.bar and g.barSide == "TOP" then
+    if d.bar and d.barSide == "TOP" then
         p.bg:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT")
     else
         p.bg:SetPoint("TOPLEFT", frame, "TOPLEFT")
@@ -123,20 +123,20 @@ function ns.StyleParts(g, p, frame)
     p.icon:ClearAllPoints()
     p.icon:SetPoint("TOPLEFT", p.bg, "TOPLEFT", b, -b)
     p.icon:SetPoint("BOTTOMRIGHT", p.bg, "BOTTOMRIGHT", -b, b)
-    local z = g.zoom / 100
+    local z = d.zoom / 100
     p.icon:SetTexCoord(z, 1 - z, z, 1 - z)
     p.border:ClearAllPoints()
     p.border:SetAllPoints(p.bg)
 
-    p.swipeFrame:SetShown(g.swipe)
-    p.cooldown:SetReverse(g.swipeReverse)
-    p.cooldown:SetSwipeColor(0, 0, 0, g.swipeAlpha / 100)
-    p.borderFrame:SetShown(g.border)
+    p.swipeFrame:SetShown(d.swipe)
+    p.cooldown:SetReverse(d.swipeReverse)
+    p.cooldown:SetSwipeColor(0, 0, 0, d.swipeAlpha / 100)
+    p.borderFrame:SetShown(d.border)
 
-    p.barFrame:SetShown(g.bar)
+    p.barFrame:SetShown(d.bar)
     p.barBg:ClearAllPoints()
-    p.barBg:SetSize(s, g.barHeight)
-    if g.barSide == "TOP" then
+    p.barBg:SetSize(s, d.barHeight)
+    if d.barSide == "TOP" then
         p.barBg:SetPoint("BOTTOMLEFT", p.bg, "TOPLEFT", 0, 1)
     else
         p.barBg:SetPoint("TOPLEFT", p.bg, "BOTTOMLEFT", 0, -1)
@@ -144,28 +144,28 @@ function ns.StyleParts(g, p, frame)
     p.bar:ClearAllPoints()
     p.bar:SetPoint("TOPLEFT", p.barBg, "TOPLEFT", 1, -1)
     p.bar:SetPoint("BOTTOMRIGHT", p.barBg, "BOTTOMRIGHT", -1, 1)
-    UI.SetBarTexture(p.bar, g.barTexture ~= "" and g.barTexture or "Interface\\Buttons\\WHITE8X8")
-    p.bar:SetStatusBarColor(g.barColor.r, g.barColor.g, g.barColor.b)
+    UI.SetBarTexture(p.bar, d.barTexture ~= "" and d.barTexture or "Interface\\Buttons\\WHITE8X8")
+    p.bar:SetStatusBarColor(d.barColor.r, d.barColor.g, d.barColor.b)
 
-    p.timeFrame:SetShown(g.timer)
-    SetFont(p.time, AutoSize(g, g.timerSize))
-    PlaceText(p.time, p.bg, g.timerPoint, g.timerX, g.timerY)
+    p.timeFrame:SetShown(d.timer)
+    SetFont(p.time, AutoSize(d, d.timerSize))
+    PlaceText(p.time, p.bg, d.timerPoint, d.timerX, d.timerY)
 
-    p.countFrame:SetShown(g.stacks)
-    SetFont(p.count, AutoSize(g, g.stacksSize))
-    PlaceText(p.count, p.bg, g.stacksPoint, g.stacksX, g.stacksY)
-    p.count:SetTextColor(g.stacksColor.r, g.stacksColor.g, g.stacksColor.b)
+    p.countFrame:SetShown(d.stacks)
+    SetFont(p.count, AutoSize(d, d.stacksSize))
+    PlaceText(p.count, p.bg, d.stacksPoint, d.stacksX, d.stacksY)
+    p.count:SetTextColor(d.stacksColor.r, d.stacksColor.g, d.stacksColor.b)
 
-    p.nameFrame:SetShown(g.spellName)
-    SetFont(p.name, AutoSize(g, g.nameSize))
+    p.nameFrame:SetShown(d.spellName)
+    SetFont(p.name, AutoSize(d, d.nameSize))
     p.name:ClearAllPoints()
     p.name:SetPoint("LEFT", p.bg, "RIGHT", 4, 0)
-    p.name:SetWidth(g.nameWidth)
-    p.name:SetTextColor(g.nameColor.r, g.nameColor.g, g.nameColor.b)
+    p.name:SetWidth(d.nameWidth)
+    p.name:SetTextColor(d.nameColor.r, d.nameColor.g, d.nameColor.b)
 
-    p.casterFrame:SetShown(g.caster)
-    SetFont(p.caster, AutoSize(g, g.casterSize))
-    PlaceText(p.caster, p.bg, g.casterPoint, g.casterX, g.casterY)
+    p.casterFrame:SetShown(d.caster)
+    SetFont(p.caster, AutoSize(d, d.casterSize))
+    PlaceText(p.caster, p.bg, d.casterPoint, d.casterX, d.casterY)
 end
 
 -- The game fills the parts of its icons
@@ -184,7 +184,7 @@ function ns.BindParts(button, p)
 end
 
 -------------------------------------------------------------------------------
--- Preview: sample icons in a group's box while the options are open
+-- Preview: sample icons in a display's box while the options are open
 -------------------------------------------------------------------------------
 local SAMPLE_ICONS = { 136197, 135808, 136116, 135940, 136048, 132316, 135848, 136222 }
 local SAMPLE_NAMES = { "Heaven's Wrath", "Lunar Mark", "Elune's Grace", "Fixate", "Malady", "Barkskin",

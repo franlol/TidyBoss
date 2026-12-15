@@ -6,7 +6,7 @@
 ## Author: franlol
 ## X-License: MIT
 ## Version: @project-version@
-## IconTexture: Interface\Icons\Spell_Holy_WordFortitude
+## IconTexture: Interface\Icons\INV_Misc_Bone_OrcSkull_01
 ## SavedVariables: TidyBossDB
 ## AddonCompartmentFunc: TidyBoss_OnCompartmentClick
 
@@ -20,9 +20,9 @@ Locales\Locale.lua
 Locales\esES.lua
 Core.lua
 Look.lua
-Groups.lua
-Alerts.lua
+Icons.lua
+Sounds.lua
 RaidData.lua
 Raids.lua
-Icon.lua
+Minimap.lua
 Options.lua

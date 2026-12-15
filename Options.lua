@@ -1,12 +1,13 @@
 -------------------------------------------------------------------------------
 -- TidyBoss - Options window (LibFlatyUI-1.0)
 --
---   Groups  : the list of groups and the picked one (what it shows, filters,
---             layout, icons, order, place)
---   General : the game's own frames, text font
+--   Raids   : every boss aura and its sounds, raid-wide sound defaults
+--   Icons   : the icon displays (boss buffs, debuffs on you): filters,
+--             layout, look, place
+--   General : text font
 --   Profile : profiles, minimap icon, language
--- While the window is open every group shows its box and name, so empty
--- groups can be found and moved. Changes made in combat apply after it.
+-- While the window is open every display shows its box, name and sample
+-- icons. Changes made in combat apply after it.
 -------------------------------------------------------------------------------
 
 local _, ns = ...
@@ -37,33 +38,29 @@ local function Opts(list)
 end
 
 -------------------------------------------------------------------------------
--- Groups
+-- Icons
 -------------------------------------------------------------------------------
-local UNITS = { { "boss1", "Boss 1" }, { "boss2", "Boss 2" }, { "boss3", "Boss 3" }, { "boss4", "Boss 4" },
-    { "boss5", "Boss 5" }, { "player", "You" }, { "target", "Target" }, { "focus", "Focus" }, { "pet", "Pet" } }
-local UNIT_NAMES = {}
-for _, u in ipairs(UNITS) do UNIT_NAMES[u[1]] = u[2] end
+local selDisplay = 1
 
 local function Sel()
-    local groups = ns.P.groups
-    if not groups[ns.selGroup or 0] then ns.selGroup = #groups > 0 and 1 or nil end
-    return groups[ns.selGroup or 0]
+    local displays = ns.P.displays
+    if not displays[selDisplay] then selDisplay = math.max(1, #displays) end
+    return displays[selDisplay]
 end
-local function HasGroup() return Sel() ~= nil end
--- the picked group, or an empty stand-in while there is none (hidden cards)
-local NO_GROUP = { filters = {} }
-local function G() return Sel() or NO_GROUP end
+local function HasDisplay() return Sel() ~= nil end
+-- the picked display, or an empty stand-in while there is none (hidden cards)
+local NO_DISPLAY = { filters = {}, kind = "bossBuffs" }
+local function D() return Sel() or NO_DISPLAY end
+local function IsKind(key) return function() return D().kind == key end end
 
--- getter / setter of a setting of the picked group
+-- getter / setter of a setting of the picked display
 local function Field(key)
-    return function() return G()[key] end,
+    return function() return D()[key] end,
         function(v)
-            G()[key] = v
+            D()[key] = v
             ns.ApplyAll()
         end
 end
-
-local function Kind(kind) return function() return G().kind == kind end end
 
 local function Seconds(v)
     if v == 0 then return L["No limit"] end
@@ -71,72 +68,75 @@ local function Seconds(v)
     return ("%d min"):format(v / 60)
 end
 
+-- One mover per display (keyed by its table: profiles reuse ids), sized
+-- to its box when shown
 local movers = {}
-local function MoveGroup()
-    local g = Sel()
-    if not g then return end
-    local w, h = ns.BoxSize(g)
-    local key = g.id .. ":" .. w .. "x" .. h
+local function MoveDisplay()
+    local d = Sel()
+    if not d then return end
     for _, m in pairs(movers) do m:Hide() end
-    local mover = movers[key]
+    local mover = movers[d]
     if not mover then
         mover = UI.Mover({
-            label = g.name, width = w, height = h, point = "CENTER",
-            get = function() return g.x, g.y end,
+            label = d.name, point = "CENTER",
+            get = function() return d.x, d.y end,
             set = function(x, y)
-                g.x, g.y = x, y
-                ns.PlaceGroup(g)
+                d.x, d.y = x, y
+                ns.PlaceDisplay(d)
             end,
             onDone = function() UI.RefreshAll() end,
         })
-        movers[key] = mover
+        movers[d] = mover
     end
+    mover:SetSize(ns.BoxSize(d))
     mover:Show()
 end
 
-local function BuildGroups(container)
+local function BuildDisplays(container)
     local left, right = UI.Split(container, 240)
 
     local card = left:Add(1, UI.Card(left.content, L["Icon displays"]))
     card:AddHeaderButton("plus", function(self)
-        local items = {}
-        for _, t in ipairs(ns.TEMPLATES) do items[#items + 1] = { t.key, L[t.name] } end
-        UI.Menu(self, items, function(key)
-            ns.selGroup = ns.AddGroup(key)
+        UI.Menu(self, Opts((function()
+            local out = {}
+            for _, k in ipairs(ns.DISPLAYS) do out[#out + 1] = { k.key, k.name } end
+            return out
+        end)()), function(key)
+            selDisplay = ns.AddDisplay(key)
             UI.RefreshAll()
         end)
-    end, { tip = L["New group"] })
+    end, { tip = L["New display"] })
     card:Add(UI.List(card, {
         rows = 14,
-        empty = L["No groups"],
+        empty = L["No displays"],
         items = function()
             local out = {}
-            for i in ipairs(ns.P.groups) do out[#out + 1] = ROWS[i] end
+            for i in ipairs(ns.P.displays) do out[#out + 1] = ROWS[i] end
             return out
         end,
-        label = function(item) return ns.P.groups[item.index].name end,
-        secondary = function(item) return L[UNIT_NAMES[ns.P.groups[item.index].unit]] end,
-        off = function(item) return not ns.P.groups[item.index].on end,
-        checked = function(item) return ns.P.groups[item.index].on end,
+        label = function(item) return ns.P.displays[item.index].name end,
+        secondary = function(item) return L[ns.DisplayKind(ns.P.displays[item.index]).name] end,
+        off = function(item) return not ns.P.displays[item.index].on end,
+        checked = function(item) return ns.P.displays[item.index].on end,
         onCheck = function(item, v)
-            ns.P.groups[item.index].on = v
+            ns.P.displays[item.index].on = v
             Done()
         end,
-        selected = function(item) return item.index == ns.selGroup end,
+        selected = function(item) return item.index == selDisplay end,
         onSelect = function(i)
-            ns.selGroup = i
+            selDisplay = i
             UI.RefreshAll()
         end,
         onRemove = function(i)
-            ns.RemoveGroup(i)
-            if ns.selGroup and ns.selGroup >= i then ns.selGroup = math.max(1, ns.selGroup - 1) end
+            ns.RemoveDisplay(i)
+            if selDisplay >= i then selDisplay = math.max(1, selDisplay - 1) end
             UI.RefreshAll()
         end,
     }))
 
-    -- the picked group: what it shows
+    -- the picked display: what it shows
     card = right:Add(1, UI.Card(right.content, ""))
-    card.showIf = HasGroup
+    card.showIf = HasDisplay
     local titled = card
     local g, s = Field("on")
     card:Add(UI.Switch(card, L["Shown"], g, s))
@@ -146,35 +146,33 @@ local function BuildGroups(container)
         if v ~= "" then s(v) end
     end, { saveOnBlur = true }))
     g, s = Field("unit")
-    card:Add(UI.Dropdown(card, L["Unit"], Opts(UNITS), g, s))
-    g, s = Field("kind")
-    card:Add(UI.Segmented(card, L["Auras"], Opts({ { "HELPFUL", "Buffs" }, { "HARMFUL", "Debuffs" } }), g, s))
-    card:Add(UI.Buttons(card, { { L["Move"], MoveGroup, "accent" } }))
+    card:Add(UI.Dropdown(card, L["Boss"], Opts(ns.BOSS_UNITS), g, s, { showIf = IsKind("bossBuffs") }))
+    card:Add(UI.Buttons(card, { { L["Move"], MoveDisplay, "accent" } }))
 
     -- filters: the game's own, so they work in combat
     card = right:Add(1, UI.Card(right.content, L["Filters"]))
-    card.showIf = HasGroup
+    card.showIf = HasDisplay
     local MODES = Opts({ { "any", "Any" }, { "only", "Only" }, { "hide", "Hide" } })
-    for _, kind in ipairs({ "HELPFUL", "HARMFUL" }) do
-        for _, f in ipairs(ns.FILTERS[kind]) do
+    for _, kind in ipairs(ns.DISPLAYS) do
+        for _, f in ipairs(kind.filters) do
             local key = f[1]
             card:Add(UI.Segmented(card, L[f[2]], MODES,
-                function() return G().filters[key] end,
+                function() return D().filters[key] or "any" end,
                 function(v)
-                    G().filters[key] = v
+                    D().filters[key] = v
                     ns.ApplyAll()
-                end, { showIf = Kind(kind) }))
+                end, { showIf = IsKind(kind.key) }))
         end
     end
     g, s = Field("boss")
-    card:Add(UI.Segmented(card, L["Boss debuffs"], MODES, g, s, { showIf = Kind("HARMFUL") }))
+    card:Add(UI.Segmented(card, L["Boss debuffs"], MODES, g, s, { showIf = IsKind("myDebuffs") }))
     g, s = Field("maxDuration")
     card:Add(UI.Slider(card, L["Hide auras longer than"], 0, 600, 5, g, s,
         { format = Seconds, tip = L["Auras without a duration hide too."] }))
 
     -- layout
     card = right:Add(1, UI.Card(right.content, L["Layout"]))
-    card.showIf = HasGroup
+    card.showIf = HasDisplay
     g, s = Field("size")
     card:Add(UI.Slider(card, L["Icon size"], 16, 80, 1, g, s, { format = UI.px }))
     g, s = Field("spacing")
@@ -188,15 +186,15 @@ local function BuildGroups(container)
     g, s = Field("rows")
     card:Add(UI.Segmented(card, L["New rows"], Opts({ { "DOWN", "Down" }, { "UP", "Up" } }), g, s))
 
-    -- icon
+    -- look: a folded card per part of the icon
     local function Color(key)
-        return function() return G()[key] end, function() Done() end,
-            { default = function() local d = ns.LOOK_DEFAULTS[key] return { r = d.r, g = d.g, b = d.b } end }
+        return function() return D()[key] end, function() Done() end,
+            { default = function() local c = ns.LOOK_DEFAULTS[key] return { r = c.r, g = c.g, b = c.b } end }
     end
-    local function TextCards(title, show, size, point, x, y, color)
+    local function PartCard(title, show, size, point, x, y, color)
         card = right:Add(1, UI.Card(right.content, L[title], nil, { fold = true, folded = true }))
-        card.showIf = HasGroup
-        local on = function() return G()[show] end
+        card.showIf = HasDisplay
+        local on = function() return D()[show] end
         g, s = Field(show)
         card:Add(UI.Switch(card, L["Show"], g, s))
         if size then
@@ -221,7 +219,7 @@ local function BuildGroups(container)
     end
 
     card = right:Add(1, UI.Card(right.content, L["Icon"], nil, { fold = true, folded = true }))
-    card.showIf = HasGroup
+    card.showIf = HasDisplay
     g, s = Field("zoom")
     card:Add(UI.Slider(card, L["Zoom"], 0, 20, 1, g, s, { format = function(v) return v .. "%" end }))
     g, s = Field("borderSize")
@@ -230,17 +228,17 @@ local function BuildGroups(container)
     card:Add(UI.Switch(card, L["Border by dispel type"], g, s))
     g, s = Field("swipe")
     card:Add(UI.Switch(card, L["Clock sweep"], g, s))
-    local swipe = function() return G().swipe end
+    local swipe = function() return D().swipe end
     g, s = Field("swipeAlpha")
     card:Add(UI.Slider(card, L["Sweep darkness"], 0, 100, 5, g, s, { sub = true, enableIf = swipe,
         format = function(v) return v .. "%" end }))
     g, s = Field("swipeReverse")
     card:Add(UI.Switch(card, L["Sweep fills up"], g, s, { sub = true, enableIf = swipe }))
 
-    TextCards("Time left", "timer", "timerSize", "timerPoint", "timerX", "timerY")
-    TextCards("Stacks", "stacks", "stacksSize", "stacksPoint", "stacksX", "stacksY", "stacksColor")
+    PartCard("Time left", "timer", "timerSize", "timerPoint", "timerX", "timerY")
+    PartCard("Stacks", "stacks", "stacksSize", "stacksPoint", "stacksX", "stacksY", "stacksColor")
 
-    local barCard, barOn = TextCards("Time bar", "bar")
+    local barCard, barOn = PartCard("Time bar", "bar")
     g, s = Field("barSide")
     barCard:Add(UI.Segmented(barCard, L["Side"], Opts({ { "BOTTOM", "Below the icon" }, { "TOP", "Above the icon" } }),
         g, s, { enableIf = barOn }))
@@ -248,33 +246,29 @@ local function BuildGroups(container)
     barCard:Add(UI.Slider(barCard, L["Height"], 2, 16, 1, g, s, { enableIf = barOn, format = UI.px }))
     g, s = Field("barTexture")
     barCard:Add(UI.Dropdown(barCard, L["Texture"], function() return UI.MediaList("statusbar") end,
-        function() return G().barTexture ~= "" and UI.ResolveMedia(G().barTexture) or nil end, s, { enableIf = barOn }))
+        function() return D().barTexture ~= "" and UI.ResolveMedia(D().barTexture) or nil end, s, { enableIf = barOn }))
     local cg, cs, copts = Color("barColor")
     copts.enableIf = barOn
     barCard:Add(UI.Swatch(barCard, L["Color"], cg, cs, copts))
 
-    local nameCard, nameOn = TextCards("Spell name", "spellName", "nameSize", nil, nil, nil, "nameColor")
+    local nameCard, nameOn = PartCard("Spell name", "spellName", "nameSize", nil, nil, nil, "nameColor")
     g, s = Field("nameWidth")
     nameCard:Add(UI.Slider(nameCard, L["Width"], 30, 250, 5, g, s, { enableIf = nameOn, format = UI.px }))
 
-    TextCards("Caster", "caster", "casterSize", "casterPoint", "casterX", "casterY")
+    PartCard("Caster", "caster", "casterSize", "casterPoint", "casterX", "casterY")
 
     -- mouse
     card = right:Add(1, UI.Card(right.content, L["Mouse"], nil, { fold = true, folded = true }))
-    card.showIf = HasGroup
-    local mouse = function() return not G().clickThrough end
+    card.showIf = HasDisplay
     g, s = Field("clickThrough")
     card:Add(UI.Check(card, L["Click-through"], g, s, { tip = L["No tooltip and no clicks: the mouse goes to what is behind."] }))
     g, s = Field("tooltip")
     card:Add(UI.Segmented(card, L["Tooltip"], Opts({ { "always", "Always" }, { "outOfCombat", "Out of combat" } }),
-        g, s, { sub = true, enableIf = mouse }))
-    g, s = Field("cancel")
-    card:Add(UI.Check(card, L["Right-click cancels"], g, s,
-        { sub = true, enableIf = function() return mouse() and ns.CanCancel(G()) end }))
+        g, s, { sub = true, enableIf = function() return not D().clickThrough end }))
 
     -- order
     card = right:Add(1, UI.Card(right.content, L["Order"]))
-    card.showIf = HasGroup
+    card.showIf = HasDisplay
     g, s = Field("sort")
     card:Add(UI.Dropdown(card, L["Sort by"], Opts(ns.SORTS), g, s))
     g, s = Field("reverse")
@@ -462,8 +456,8 @@ local function BuildRaids(container)
         return out
     end, g, s, { enableIf = raidOn }))
     card:Add(UI.Buttons(card, {
-        { L["Test on you"], function() ns.TestAlert({ sound = ns.P.raid.sound, channel = ns.P.raid.channel }) end, "accent" },
-        { L["Test on others"], function() ns.TestAlert({ sound = ns.P.raid.soundOthers, channel = ns.P.raid.channel }) end },
+        { L["Test on you"], function() ns.PlayTestSound(ns.P.raid.sound, ns.P.raid.channel) end, "accent" },
+        { L["Test on others"], function() ns.PlayTestSound(ns.P.raid.soundOthers, ns.P.raid.channel) end },
     }))
 
     -- Right, 2: the boss and its auras
@@ -488,7 +482,7 @@ local function BuildRaids(container)
             return role ~= "any" and L[ROLE_NAMES[role]] or ""
         end,
         tag = function(spell)
-            if ns.alertProblems[spell] then return L["Error"], { 1, 0.4, 0.4 } end
+            if ns.soundProblems[spell] then return L["Error"], { 1, 0.4, 0.4 } end
             if spell[3] == "buff" then return L["Boss buff"], { 0.55, 0.75, 1 } end
             local you, others = ns.RaidGet(spell, "onYou"), ns.RaidGet(spell, "onOthers")
             if you and others then return L["You + others"], { 1, 0.78, 0.3 } end
@@ -535,7 +529,7 @@ local function BuildRaids(container)
     }))
 
     -- Right, 4-6: the sides of the picked aura, each with its own sounds
-    local function IsKind(kind) return function() return Spell() and Spell()[3] == kind end end
+    local function SpellIs(kind) return function() return Spell() and Spell()[3] == kind end end
     local function SideCard(title, side, showIf, switchKey)
         card = right:Add(1, UI.Card(right.content, L[title]))
         card.showIf = function() return HasSpell() and showIf() end
@@ -563,15 +557,13 @@ local function BuildRaids(container)
         end
         card:Add(UI.Buttons(card, {
             { L["Test"], function()
-                local channel = ns.RaidGet(Spell(), "channel")
-                ns.TestAlert({ sound = ns.RaidSound(Spell(), side, "Added"),
-                    channel = channel == "default" and ns.P.raid.channel or channel })
+                ns.PlayTestSound(ns.RaidSound(Spell(), side, "Added"), ns.RaidChannel(Spell()))
             end, "accent" },
         }))
     end
-    SideCard("On you", "you", IsKind("debuff"), "onYou")
-    SideCard("On someone else in your group", "others", IsKind("debuff"), "onOthers")
-    SideCard("On the boss", "unit", IsKind("buff"))
+    SideCard("On you", "you", SpellIs("debuff"), "onYou")
+    SideCard("On someone else in your group", "others", SpellIs("debuff"), "onOthers")
+    SideCard("On the boss", "unit", SpellIs("buff"))
 
     local refresh = UI.OnRefresh
     UI.OnRefresh = function()
@@ -626,20 +618,13 @@ local function BuildProfile(container)
 
     local card = page:Add(1, UI.Card(page.content, L["Profile"]))
     card:Add(UI.Dropdown(card, L["In use"], Names(false), function() return ns.profileName end,
-        function(v)
-            ns.selGroup = 1
-            ns.UseProfile(v)
-        end))
+        ns.UseProfile))
     card:Add(UI.Input(card, L["New profile"], function() return "" end, function(v)
         v = strtrim(v or "")
-        if v ~= "" then
-            ns.selGroup = 1
-            ns.UseProfile(v)
-        end
+        if v ~= "" then ns.UseProfile(v) end
     end))
     card:Add(UI.Buttons(card, {
         { L["Reset"], function()
-            ns.selGroup = 1
             ns.ResetProfile()
             UI.RefreshAll()
         end, "danger", confirm = true },
@@ -650,7 +635,6 @@ local function BuildProfile(container)
         function(v) other = v end))
     card:Add(UI.Buttons(card, {
         { L["Copy into this one"], function()
-            ns.selGroup = 1
             ns.CopyProfile(other)
             UI.RefreshAll()
         end, nil, confirm = true },
@@ -701,10 +685,10 @@ local function Build()
         for _, m in pairs(movers) do m:Hide() end
     end)
     win:AddNav("raids", L["Raids"], BuildRaids)
-    win:AddNav("groups", L["Icons"], BuildGroups)
+    win:AddNav("icons", L["Icons"], BuildDisplays)
     win:AddNav("general", L["General"], BuildGeneral)
     win:AddNav("profile", L["Profile"], BuildProfile)
-    win:Select("groups")
+    win:Select("raids")
     ShowPending()
 end
 

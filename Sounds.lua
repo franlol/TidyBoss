@@ -4,35 +4,38 @@
 -- C_UnitAuras.AddAuraSound matches the exact spell on the unit, so it works
 -- in combat even for debuffs the game hides from addons. Sounds are
 -- registered when no restriction is on (out of combat, auras not secret)
--- and kept until the settings change; the game stops each after 5 seconds.
--- What to register comes from the raid auras (Raids.lua).
+-- and kept until the settings change. What to register comes from the raid
+-- auras (Raids.lua).
 -------------------------------------------------------------------------------
 
 local _, ns = ...
 local L = ns.L
 
--- The game's raid warning, always in the list
+-- The game's raid warning, always first in the sound lists
 ns.RAID_WARNING = 567397
 
 ns.CHANNELS = { { "Master", "Master" }, { "SFX", "Effects" }, { "Music", "Music" },
     { "Ambience", "Ambience" }, { "Dialog", "Dialog" } }
 
+-- A sound is a file ID (number) or a file path (string)
 local function SoundArgs(sound)
     local id = tonumber(sound)
     if id then return nil, id end
     return sound, nil
 end
 
-function ns.TestAlert(alert)
-    local file, id = SoundArgs(alert.sound)
-    PlaySoundFile(id or file, alert.channel)
+function ns.PlayTestSound(sound, channel)
+    local file, id = SoundArgs(sound)
+    PlaySoundFile(id or file, channel)
 end
 
 -------------------------------------------------------------------------------
 -- Registering with the game
 -------------------------------------------------------------------------------
 local registered = {}   -- sound IDs from the game
-ns.alertProblems = {}   -- raid spell -> why it does not work
+ns.soundProblems = {}   -- raid spell -> why its sound does not work
+local counts = { registered = 0, groupAccepted = 0, groupRefused = 0 }
+local waiting = false
 
 -- "others" stands for every member but you: one sound per unit token
 local function UnitTokens(unit)
@@ -49,36 +52,32 @@ local function UnitTokens(unit)
     return out
 end
 
-local function Restricted()
-    return InCombatLockdown() or C_Secrets.ShouldAurasBeSecret()
-end
-
 local function Sync()
-    if Restricted() then
-        ns.soundsWaiting = true
+    if InCombatLockdown() or C_Secrets.ShouldAurasBeSecret() then
+        waiting = true
         return
     end
-    ns.soundsWaiting = false
-    for _, id in ipairs(registered) do pcall(C_UnitAuras.RemoveAuraSound, id) end
+    waiting = false
+    for _, id in ipairs(registered) do C_UnitAuras.RemoveAuraSound(id) end
     wipe(registered)
-    wipe(ns.alertProblems)
-    ns.raidRegistered, ns.groupAccepted, ns.groupRefused = 0, 0, 0
-    for _, alert in ipairs(ns.RaidAlerts()) do
-        local file, fileID = SoundArgs(alert.sound)
-        local isGroup = alert.unit == "others"
-        for _, token in ipairs(UnitTokens(alert.unit)) do
-            local ok, id = pcall(C_UnitAuras.AddAuraSound, Enum.UnitAuraSoundTrigger[alert.when], {
-                unitToken = token, spellID = alert.spell,
+    wipe(ns.soundProblems)
+    counts.registered, counts.groupAccepted, counts.groupRefused = 0, 0, 0
+    for _, s in ipairs(ns.RaidSounds()) do
+        local file, fileID = SoundArgs(s.sound)
+        local isGroup = s.unit == "others"
+        for _, token in ipairs(UnitTokens(s.unit)) do
+            local ok, id = pcall(C_UnitAuras.AddAuraSound, Enum.UnitAuraSoundTrigger[s.when], {
+                unitToken = token, spellID = s.aura[1],
                 soundFileName = file, soundFileID = fileID,
-                outputChannel = alert.channel, throttleSeconds = alert.throttle,
+                outputChannel = s.channel, throttleSeconds = s.throttle,
             })
             if ok and id then
                 registered[#registered + 1] = id
-                ns.raidRegistered = ns.raidRegistered + 1
-                if isGroup then ns.groupAccepted = ns.groupAccepted + 1 end
+                counts.registered = counts.registered + 1
+                if isGroup then counts.groupAccepted = counts.groupAccepted + 1 end
             else
-                if isGroup then ns.groupRefused = ns.groupRefused + 1 end
-                ns.alertProblems[alert.raid] = ok and L["The game refused this sound."] or tostring(id)
+                if isGroup then counts.groupRefused = counts.groupRefused + 1 end
+                ns.soundProblems[s.aura] = ok and L["The game refused this sound."] or tostring(id)
             end
         end
     end
@@ -91,22 +90,22 @@ local function Start()
     ev:RegisterEvent("GROUP_ROSTER_UPDATE")
     ev:SetScript("OnEvent", function(_, event)
         -- members joining or leaving change the group units
-        if event == "GROUP_ROSTER_UPDATE" then ns.soundsWaiting = true end
-        if ns.soundsWaiting then Sync() end
+        if event == "GROUP_ROSTER_UPDATE" or waiting then Sync() end
     end)
 end
 
 ns.Module(Start, Sync)
 
 -- Self-check lines
-function ns.AlertReport()
+function ns.SoundReport()
+    if waiting then return { L["Sounds wait until auras are no longer secret."] } end
     local lines = {}
-    if ns.soundsWaiting then lines[1] = L["Sounds wait until auras are no longer secret."] end
-    if ns.P.raid.on and not ns.soundsWaiting then
-        lines[#lines + 1] = L["Raid debuff sounds registered: %d"]:format(ns.raidRegistered or 0)
+    if ns.P.raid.on then
+        lines[1] = L["Raid aura sounds registered: %d"]:format(counts.registered)
     end
-    if (ns.groupAccepted or 0) + (ns.groupRefused or 0) > 0 then
-        lines[#lines + 1] = L["Group member sounds: %d accepted, %d refused by the game"]:format(ns.groupAccepted, ns.groupRefused)
+    if counts.groupAccepted + counts.groupRefused > 0 then
+        lines[#lines + 1] = L["Group member sounds: %d accepted, %d refused by the game"]
+            :format(counts.groupAccepted, counts.groupRefused)
     end
     return lines
 end

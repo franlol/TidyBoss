@@ -1,11 +1,17 @@
-# Raid debuff data
+# Raid aura data
 
-- `parselog.lua`: reads a `Logs/WoWCombatLog-*.txt` and lists every spell
-  hostile NPCs used per encounter (debuffs on players, buffs on NPCs, casts),
-  with counts, average aura time, max stacks and tries seen.
-  `lua parselog.lua <log> out.tsv`
-- `hyjal-log.tsv`: output from the logs recorded so far.
-- `hyjal-guides.tsv`: abilities and spell IDs from public guides (unverified).
+`RaidData.lua` is generated: do not edit it by hand.
 
-New IDs go to `ns.RAIDS` in `Raids.lua`; set `on = true` only for debuffs
-the player has to react to.
+1. `node pull.mjs <zoneID> <zone.json>`: what each boss of a zone does, from
+   Warcraft Logs Forever (API client in `WCL_ID` / `WCL_SECRET`, or `./token`).
+2. `node merge.mjs <zone.json>... wcl-auras.tsv`: every zone in one table;
+   debuffs that show on many bosses (class spells) are left out.
+3. `node gendata.mjs`: builds `../../RaidData.lua` from `wcl-auras.tsv`, the
+   boss order and the picks in the script (`on` = sound by default, `role`).
+   Set `on` only for auras the player has to react to.
+
+Also here:
+- `parselog.lua`: lists what hostile NPCs did per encounter in a
+  `Logs/WoWCombatLog-*.txt` (`lua parselog.lua <log> out.tsv`), for bosses
+  Warcraft Logs has no data on.
+- `hyjal-log.tsv`, `hyjal-guides.tsv`: Hyjal notes from logs and guides.

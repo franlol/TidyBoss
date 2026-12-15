@@ -19,23 +19,19 @@ ns.translations.esES = {
     ["Profile: %s"] = "Perfil: %s",
     ["Applies after combat"] = "Se aplica tras el combate",
 
-    -- Group list and templates
-    ["New group"] = "Nuevo grupo",
-    ["No groups"] = "Sin grupos",
-    ["Buffs"] = "Bufos",
-    ["Debuffs"] = "Debufos",
+    -- Display list
+    ["New display"] = "Nuevo visor",
+    ["No displays"] = "Sin visores",
     ["Crowd control"] = "Control de masas",
     ["You can dispel"] = "Puedes disipar",
     ["Boss buffs"] = "Bufos del jefe",
 
-    -- Group
+    -- Display
     ["Shown"] = "Visible",
     ["Name"] = "Nombre",
     ["Unit"] = "Unidad",
-    ["You"] = "Tú",
     ["Target"] = "Objetivo",
     ["Focus"] = "Foco",
-    ["Pet"] = "Mascota",
     ["Auras"] = "Auras",
     ["Move"] = "Mover",
 
@@ -44,11 +40,6 @@ ns.translations.esES = {
     ["Any"] = "Todos",
     ["Only"] = "Solo",
     ["Hide"] = "Ocultar",
-    ["Cast by you"] = "Lanzados por ti",
-    ["You can cancel"] = "Puedes cancelar",
-    ["You can cast"] = "Puedes lanzar",
-    ["External defensives"] = "Defensivos externos",
-    ["Big defensives"] = "Defensivos grandes",
     ["Important"] = "Importantes",
     ["Your group can dispel"] = "Tu grupo puede disipar",
     ["Dispellable"] = "Disipables",
@@ -81,7 +72,6 @@ ns.translations.esES = {
     ["Tooltip"] = "Tooltip",
     ["Always"] = "Siempre",
     ["Out of combat"] = "Fuera de combate",
-    ["Right-click cancels"] = "Clic derecho cancela",
 
     -- Order
     ["Order"] = "Orden",
@@ -120,6 +110,7 @@ ns.translations.esES = {
     ["Damage"] = "Daño",
     ["Raid aura sounds"] = "Sonidos de auras de banda",
     ["Off"] = "Desactivado",
+    ["Boss"] = "Jefe",
     ["Boss 1"] = "Jefe 1",
     ["Boss 2"] = "Jefe 2",
     ["Boss 3"] = "Jefe 3",
@@ -144,7 +135,7 @@ ns.translations.esES = {
     ["Plays for anyone in your group, without saying who."] = "Suena por cualquiera de tu grupo, sin decir quién.",
     ["Group member sounds: %d accepted, %d refused by the game"] = "Sonidos de miembros del grupo: %d aceptados, %d rechazados por el juego",
     ["Raids"] = "Bandas",
-    ["Raid debuff sounds registered: %d"] = "Sonidos de debufos de banda registrados: %d",
+    ["Raid aura sounds registered: %d"] = "Sonidos de auras de banda registrados: %d",
 
     ["Icon displays"] = "Visores de iconos",
 
@@ -190,11 +181,7 @@ ns.translations.esES = {
     ["On the boss"] = "En el jefe",
 
 
-    ["(secret right now: check out of combat)"] = "(secreto ahora: compruébalo fuera de combate)",
-    ["boss debuff"] = "debufo de jefe",
-    ["icon by spell"] = "icono por hechizo",
     ["none"] = "ninguno",
-    ["Debuffs on you now:"] = "Debufos sobre ti ahora:",
 
 
     -- General
@@ -231,5 +218,5 @@ ns.translations.esES = {
     ["not built"] = "sin crear",
     ["working (%d icons made)"] = "funciona (%d iconos creados)",
     ["The game's aura displays could not load: %s"] = "Los visores de auras del juego no cargaron: %s",
-    ["The group \"%s\" does not work: %s"] = "El grupo \"%s\" no funciona: %s",
+    ["The display \"%s\" does not work: %s"] = "El visor \"%s\" no funciona: %s",
 }

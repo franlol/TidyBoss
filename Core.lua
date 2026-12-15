@@ -63,14 +63,14 @@ ns.pending = false
 function ns.ApplyAll()
     if InCombatLockdown() then
         ns.pending = true
-        if ns.OnPending then ns.OnPending() end
+        ns.OnPending()
         return
     end
     ns.pending = false
     for _, m in ipairs(ns.modules) do
         if m.apply then m.apply() end
     end
-    if ns.OnPending then ns.OnPending() end
+    ns.OnPending()
 end
 
 -------------------------------------------------------------------------------
@@ -85,12 +85,11 @@ local function CharKey()
     return (name or "?") .. " - " .. (GetRealmName() or "?")
 end
 
--- Fill the profile: settings from ns.defaults, the starting groups when it
--- has none (Groups.lua), and new settings in every group
+-- Fill the profile: settings from ns.defaults, the starting displays when it
+-- has none and new settings in every display (Icons.lua)
 local function Complete(p)
     Fill(p, ns.defaults)
-    if ns.CompleteGroups then ns.CompleteGroups(p) end
-    if ns.MigrateRaids then ns.MigrateRaids(p) end
+    ns.CompleteDisplays(p)
 end
 
 local function SetProfile(name)
@@ -166,7 +165,7 @@ ev:SetScript("OnEvent", function(self, event, name)
             if m.start then m.start() end
         end
         ns.ApplyAll()
-        if ns.ReportProblems then ns.ReportProblems() end
+        ns.ReportProblems()
     elseif ns.pending then
         ns.ApplyAll()
     end
@@ -192,16 +191,6 @@ function ns.Check()
     print("  " .. L["Native aura displays: %s"]:format(ns.nativeReady and L["ready"] or ("|cffff6666" .. L["not available"] .. "|r")))
     print("  " .. L["Auras secret right now: %s"]:format(C_Secrets.ShouldAurasBeSecret() and L["yes"] or L["no"]))
     if ns.pending then print("  " .. L["Changes wait for the end of combat."]) end
-    for _, line in ipairs(ns.GroupReport and ns.GroupReport() or {}) do
-        print("  " .. line)
-    end
-    for _, line in ipairs(ns.AlertReport and ns.AlertReport() or {}) do
-        print("  " .. line)
-    end
-    print("  " .. L["Debuffs on you now:"])
-    local ok, lines = pcall(ns.DebuffReport)
-    if not ok then lines = { "|cffff6666" .. tostring(lines) .. "|r" } end
-    for _, line in ipairs(lines or {}) do
-        print("    " .. line)
-    end
+    for _, line in ipairs(ns.DisplayReport()) do print("  " .. line) end
+    for _, line in ipairs(ns.SoundReport()) do print("  " .. line) end
 end
