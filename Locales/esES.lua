@@ -244,5 +244,8 @@ ns.translations.esES = {
     ["Press a key"] = "Pulsa una tecla",
     ["Not bound"] = "Sin asignar",
     ["This is not a %s profile."] = "Esto no es un perfil de %s.",
+    -- options navigation
+    ["AURAS"] = "AURAS",
+    ["SETTINGS"] = "AJUSTES",
     ["Profiles"] = "Perfiles",
 }
