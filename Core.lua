@@ -76,15 +76,6 @@ end
 -------------------------------------------------------------------------------
 -- Profiles
 -------------------------------------------------------------------------------
-local DEFAULT = "Default"
-
--- Forever: characters have a surname, so it is part of the key
-local function CharKey()
-    local name, surname = UnitName("player")
-    if surname and surname ~= "" then name = name .. " " .. surname end
-    return (name or "?") .. " - " .. (GetRealmName() or "?")
-end
-
 -- Fill the profile: settings from ns.defaults, the starting displays when it
 -- has none and new settings in every display (Icons.lua)
 local function Complete(p)
@@ -92,54 +83,14 @@ local function Complete(p)
     ns.CompleteDisplays(p)
 end
 
-local function SetProfile(name)
-    local db = ns.db
-    db.profiles[name] = db.profiles[name] or {}
-    db.profileOf[ns.charKey] = name
-    ns.profileName = name
-    ns.P = db.profiles[name]
-    Complete(ns.P)
-end
-
-function ns.UseProfile(name)
-    SetProfile(name)
-    ns.ApplyAll()
-end
-
--- Every setting of the profile in use replaced by data: a copy of another
--- profile, or one imported from text (plain data, LibFlatyUI's reader)
-function ns.ReplaceProfile(data)
-    wipe(ns.P)
-    for k, v in pairs(data) do ns.P[k] = v end
-    Complete(ns.P)
-    ns.ApplyAll()
-end
-
-function ns.CopyProfile(from)
-    local src = ns.db.profiles[from]
-    if not src or from == ns.profileName then return end
-    ns.ReplaceProfile(Copy(src))
-end
-
-function ns.ResetProfile()
-    wipe(ns.P)
-    Complete(ns.P)
-    ns.ApplyAll()
-end
-
-function ns.DeleteProfile(name)
-    if name == ns.profileName then return end
-    ns.db.profiles[name] = nil
-    for char, p in pairs(ns.db.profileOf) do
-        if p == name then ns.db.profileOf[char] = nil end
-    end
-end
-
-function ns.ProfileNames()
-    local list = {}
-    for name in pairs(ns.db.profiles) do list[#list + 1] = name end
-    table.sort(list)
-    return list
+-- The profiles: LibFlatyUI's store (ns.profiles); ns.P is the one in use
+local function LoadProfiles()
+    ns.profiles = LibStub("LibFlatyUI-1.0").Profiles(ns.db, {
+        complete = Complete,
+        loaded = function(p, name) ns.P, ns.profileName = p, name end,
+        apply = function() ns.ApplyAll() end,
+    })
+    ns.charKey = ns.profiles.key
 end
 
 function ns.SetLanguagePref(lang)
@@ -160,13 +111,10 @@ ev:SetScript("OnEvent", function(self, event, name)
         self:UnregisterEvent("ADDON_LOADED")
         TidyBossDB = TidyBossDB or {}
         ns.db = TidyBossDB
-        ns.db.profiles = ns.db.profiles or {}
-        ns.db.profileOf = ns.db.profileOf or {}
         ns.db.icon = ns.db.icon or {}
         ns.SetLanguage(ns.db.language or "enUS")
     elseif event == "PLAYER_LOGIN" then
-        ns.charKey = CharKey()
-        SetProfile(ns.db.profileOf[ns.charKey] or DEFAULT)
+        LoadProfiles()
         for _, m in ipairs(ns.modules) do
             if m.start then m.start() end
         end
