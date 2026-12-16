@@ -195,13 +195,11 @@ ns.translations.esES = {
     ["New profile"] = "Nuevo perfil",
     ["Delete"] = "Borrar",
     ["Addon"] = "Addon",
-    ["Minimap icon"] = "Icono del minimapa",
     ["Language"] = "Idioma",
 
     -- Minimap button
     ["Click"] = "Clic",
     ["Open the options"] = "Abrir las opciones",
-    ["Right-click"] = "Clic derecho",
     ["Unlock the icons"] = "Desbloquear los iconos",
     ["Lock the icons"] = "Bloquear los iconos",
     ["Unlock"] = "Desbloquear",
@@ -248,4 +246,6 @@ ns.translations.esES = {
     ["AURAS"] = "AURAS",
     ["SETTINGS"] = "AJUSTES",
     ["Profiles"] = "Perfiles",
+    ["Minimap button"] = "Botón del minimapa",
+    ["Right click"] = "Clic derecho",
 }

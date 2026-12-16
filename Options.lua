@@ -4,8 +4,8 @@
 --   Raids   : every boss aura and its sounds, raid-wide sound defaults
 --   Icons   : the icon displays (boss buffs, debuffs on you): filters,
 --             layout, look, place
---   General : text font
---   Profile : profiles, minimap icon, language
+--   General : text font; the addon card (minimap button, language)
+--   Profiles: profiles, export / import
 -- While the window is open every display shows its box, name and sample
 -- icons. Changes made in combat apply after it.
 -------------------------------------------------------------------------------
@@ -584,6 +584,15 @@ local function BuildGeneral(container)
         Opts({ { "", "None" }, { "OUTLINE", "Thin" }, { "THICKOUTLINE", "Thick" } }),
         function() return ns.P.outline end, function(v) ns.P.outline = v ns.ApplyAll() end))
 
+    UI.AddonCard(page, 2, { minimap = ns.minimapButton, language = {
+        get = function() return ns.language end,
+        set = function(v)
+            if v == ns.language then return end
+            ns.SetLanguagePref(v)
+            C_Timer.After(0, Relabel)
+        end,
+    } })
+
     page:Layout()
 end
 
@@ -601,16 +610,6 @@ local function BuildProfile(container)
         delete = ns.DeleteProfile,
         share = { tag = "TIDYBOSS1", name = "TidyBoss", get = function() return ns.P end, set = ns.ReplaceProfile },
     })
-
-    local card = page:Add(2, UI.Card(page.content, L["Addon"]))
-    card:Add(UI.Check(card, L["Minimap icon"], function() return not ns.db.icon.hide end,
-        function(v) ns.SetMinimapIcon(v) end))
-    card:Add(UI.Segmented(card, L["Language"], { { "enUS", "English" }, { "esES", "Español" } },
-        function() return ns.language end, function(v)
-            if v == ns.language then return end
-            ns.SetLanguagePref(v)
-            C_Timer.After(0, Relabel)
-        end))
 
     page:Layout()
 end
