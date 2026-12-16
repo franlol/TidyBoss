@@ -19,7 +19,7 @@ UI.OnChange = function() UI.RefreshAll() end
 UI.Translate(L)
 
 local win
-local Relabel   -- the window again in the new language (below)
+local Build     -- builds the window (below)
 
 local function Done()
     ns.ApplyAll()
@@ -589,7 +589,7 @@ local function BuildGeneral(container)
         set = function(v)
             if v == ns.language then return end
             ns.SetLanguagePref(v)
-            C_Timer.After(0, Relabel)
+            UI.Rebuild(win, Build)
         end,
     } })
 
@@ -627,7 +627,7 @@ local function ShowPending()
 end
 ns.OnPending = ShowPending
 
-local function Build()
+function Build()
     UI.OnRefresh = nil
     win = UI.Window({ name = "TidyBossOptions", title = "TidyBoss", version = ns.version,
         width = 900, height = 620, navWidth = 120 })
@@ -646,20 +646,7 @@ local function Build()
     win:AddNav("profiles", L["Profiles"], BuildProfile)
     win:Select("raids")
     ShowPending()
-end
-
--- a new language: the window is built again where it was, on the same page
-Relabel = function()
-    local old, page = win, win.current
-    local point = { old:GetPoint(1) }
-    old:Hide()
-    Build()
-    if point[1] then
-        win:ClearAllPoints()
-        win:SetPoint(unpack(point))
-    end
-    win:Select(page)
-    win:Show()
+    return win
 end
 
 function ns.ToggleOptions()
