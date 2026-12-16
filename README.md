@@ -21,7 +21,7 @@ self-check.
   control, duration) and a live preview while the options are open. Every
   icon part can be styled and placed: zoom and frame, timer, stacks, clock
   sweep, time bar, spell name, caster, dispel border.
-- Profiles per character, English and Spanish.
+- Profiles per character, with export / import. English and Spanish.
 
 ## Limits
 

@@ -15,9 +15,8 @@ local L = ns.L
 local UI = ns.UI
 
 UI.OnChange = function() UI.RefreshAll() end
-local STRINGS = { confirm = "Click again to confirm", search = "Search...", accept = "Accept",
-    cancel = "Cancel", reset = "Reset", none = "None" }
-UI.strings = setmetatable({}, { __index = function(_, key) return L[STRINGS[key]] end })
+-- texts the library shows on its own, in the active language
+UI.Translate(L)
 
 local win
 local Relabel   -- the window again in the new language (below)
@@ -593,49 +592,17 @@ end
 -------------------------------------------------------------------------------
 local function BuildProfile(container)
     local page = UI.Page(container, 2)
-    local other
+    UI.ProfileCards(page, {
+        names = ns.ProfileNames,
+        current = function() return ns.profileName end,
+        use = ns.UseProfile,
+        copy = ns.CopyProfile,
+        reset = ns.ResetProfile,
+        delete = ns.DeleteProfile,
+        share = { tag = "TIDYBOSS1", name = "TidyBoss", get = function() return ns.P end, set = ns.ReplaceProfile },
+    })
 
-    local function Names(skipCurrent)
-        return function()
-            local out = {}
-            for _, name in ipairs(ns.ProfileNames()) do
-                if not (skipCurrent and name == ns.profileName) then out[#out + 1] = { name, name } end
-            end
-            return out
-        end
-    end
-    local hasOther = function() return other ~= nil and ns.db.profiles[other] ~= nil end
-
-    local card = page:Add(1, UI.Card(page.content, L["Profile"]))
-    card:Add(UI.Dropdown(card, L["In use"], Names(false), function() return ns.profileName end,
-        ns.UseProfile))
-    card:Add(UI.Input(card, L["New profile"], function() return "" end, function(v)
-        v = strtrim(v or "")
-        if v ~= "" then ns.UseProfile(v) end
-    end))
-    card:Add(UI.Buttons(card, {
-        { L["Reset"], function()
-            ns.ResetProfile()
-            UI.RefreshAll()
-        end, "danger", confirm = true },
-    }))
-
-    card = page:Add(1, UI.Card(page.content, L["Other profiles"]))
-    card:Add(UI.Dropdown(card, L["Profile"], Names(true), function() return other end,
-        function(v) other = v end))
-    card:Add(UI.Buttons(card, {
-        { L["Copy into this one"], function()
-            ns.CopyProfile(other)
-            UI.RefreshAll()
-        end, nil, confirm = true },
-        { L["Delete"], function()
-            ns.DeleteProfile(other)
-            other = nil
-            UI.RefreshAll()
-        end, "danger", confirm = true },
-    }, { enableIf = hasOther }))
-
-    card = page:Add(2, UI.Card(page.content, L["Addon"]))
+    local card = page:Add(2, UI.Card(page.content, L["Addon"]))
     card:Add(UI.Check(card, L["Minimap icon"], function() return not ns.db.icon.hide end,
         function(v) ns.SetMinimapIcon(v) end))
     card:Add(UI.Segmented(card, L["Language"], { { "enUS", "English" }, { "esES", "Español" } },
@@ -675,7 +642,7 @@ local function Build()
     win:AddNav("raids", L["Raids"], BuildRaids)
     win:AddNav("icons", L["Icons"], BuildDisplays)
     win:AddNav("general", L["General"], BuildGeneral)
-    win:AddNav("profile", L["Profile"], BuildProfile)
+    win:AddNav("profiles", L["Profiles"], BuildProfile)
     win:Select("raids")
     ShowPending()
 end

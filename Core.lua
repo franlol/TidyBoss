@@ -106,13 +106,19 @@ function ns.UseProfile(name)
     ns.ApplyAll()
 end
 
+-- Every setting of the profile in use replaced by data: a copy of another
+-- profile, or one imported from text (plain data, LibFlatyUI's reader)
+function ns.ReplaceProfile(data)
+    wipe(ns.P)
+    for k, v in pairs(data) do ns.P[k] = v end
+    Complete(ns.P)
+    ns.ApplyAll()
+end
+
 function ns.CopyProfile(from)
     local src = ns.db.profiles[from]
     if not src or from == ns.profileName then return end
-    wipe(ns.P)
-    for k, v in pairs(Copy(src)) do ns.P[k] = v end
-    Complete(ns.P)
-    ns.ApplyAll()
+    ns.ReplaceProfile(Copy(src))
 end
 
 function ns.ResetProfile()
